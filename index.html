@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Louise Franck — Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Libre Baskerville & Playfair Display (fallback raffiné pour Beatrix Antiqua) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'da-yellow': '#fec130',
+                        'da-pink': '#e38cb8',
+                        'da-green': '#c9e487',
+                        'da-blue': '#c2dcff',
+                        'cream': '#fdfcf9',
+                        'ink': '#1e1e24',
+                    },
+                    fontFamily: {
+                        'title': ['"Beatrix Antiqua"', '"Playfair Display"', 'Georgia', 'serif'],
+                        'body': ['"Libre Baskerville"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fallback élégant si la police locale Beatrix Antiqua est installée */
+        @font-face {
+            font-family: 'Beatrix Antiqua';
+            src: local('Beatrix Antiqua'), local('BeatrixAntiqua');
+            font-display: swap;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fdfcf9;
+            color: #1e1e24;
+            font-family: 'Libre Baskerville', Georgia, serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-title {
+            font-family: 'Beatrix Antiqua', 'Playfair Display', Georgia, serif;
+        }
+
+        /* Animations fluides pour le changement d'onglet */
+        .tab-panel {
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Style des cadres upload A4 et Instagram */
+        .upload-slot {
+            transition: all 0.25s ease;
+        }
+        .upload-slot:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(30, 30, 36, 0.08);
+        }
+
+        /* Typographie confortable pour les longs articles */
+        .article-prose p {
+            margin-bottom: 1.15rem;
+            line-height: 1.85;
+        }
+        .article-prose h3 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #1e1e24;
+        }
+        .article-prose h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1e1e24;
+        }
+        .article-prose ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .article-prose li {
+            margin-bottom: 0.45rem;
+            line-height: 1.75;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdfcf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e38cb8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d174a3;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-da-yellow/60 selection:text-ink">
+
+    <!-- Banderole rose en haut avec le nom et prénom -->
+    <header class="w-full bg-da-pink text-ink shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 text-center">
+            <button onclick="switchTab('accueil')" class="group inline-flex flex-col items-center focus:outline-none">
+                <h1 class="font-title text-4xl sm:text-5xl md:text-6xl font-bold tracking-wide text-ink transition-transform duration-300 group-hover:scale-[1.02]">
+                    Louise Franck
+                </h1>
+                <span class="mt-1.5 text-xs sm:text-sm tracking-[0.2em] uppercase text-ink/80 font-body">
+                    Portfolio — Communication • HEPL
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu de navigation sticky -->
+    <nav class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-ink/10 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-center gap-2 sm:gap-4 py-3">
+                <button onclick="switchTab('accueil')" id="nav-accueil"
+                    class="nav-btn px-4 sm:px-6 py-2 rounded-full text-sm sm:text-base font-bold transition-all duration-200 flex items-center gap-2 bg-da-yellow text-ink shadow-sm">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span>Accueil</span>
+                </button>
+                <button onclick="switchTab('productions')" id="nav-productions"
+                    class="nav-btn px-4 sm:px-6 py-2 rounded-full text-sm sm:text-base font-bold transition-all duration-200 flex items-center gap-2 text-ink/80 hover:bg-da-blue/50">
+                    <i data-lucide="folder-open" class="w-4 h-4"></i>
+                    <span>Mes productions</span>
+                </button>
+                <button onclick="switchTab('apropos')" id="nav-apropos"
+                    class="nav-btn px-4 sm:px-6 py-2 rounded-full text-sm sm:text-base font-bold transition-all duration-200 flex items-center gap-2 text-ink/80 hover:bg-da-green/50">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>À propos</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification toast (remplace alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-ink text-white px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 text-sm">
+            <i data-lucide="check-circle" class="w-4 h-4 text-da-green"></i>
+            <span id="toast-message">Action effectuée</span>
+        </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- ==================== ONGLET 1 : ACCUEIL ==================== -->
+        <section id="tab-accueil" class="tab-panel space-y-10">
+
+            <!-- Hero : Photo de profil + Présentation -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-ink/5 flex flex-col md:flex-row items-center gap-8 md:gap-12 relative overflow-hidden">
+                <!-- Pastilles décoratives DA -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-da-blue/30 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-10 w-44 h-44 rounded-full bg-da-yellow/25 blur-2xl pointer-events-none"></div>
+
+                <!-- Photo de profil avec upload -->
+                <div class="relative flex-shrink-0 flex flex-col items-center w-52 sm:w-56">
+                   
+                    <label for="pp-upload-input" id="pp-drop-zone" class="cursor-pointer flex flex-col items-center group focus:outline-none transition-all duration-200">
+                        <div id="pp-frame" class="w-44 h-44 sm:w-52 sm:h-52 aspect-square rounded-2xl p-2 bg-gradient-to-tr from-da-pink via-da-yellow to-da-blue shadow-md transition-transform duration-200 group-hover:scale-[1.02]">
+                            <div class="w-full h-full rounded-xl overflow-hidden bg-cream flex items-center justify-center relative">
+                                <img id="profile-preview" src="images/profil.jpg"
+                                     onerror="this.src='https://placehold.co/400x400/e38cb8/1e1e24?text=LF'"
+                                     alt="Photo de profil de Louise Franck"
+                                     class="w-full h-full object-cover">
+                                
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </label>
+                   
+
+                    
+
+                    
+
+                <!-- Texte de présentation -->
+                <div class="relative z-10 text-center md:text-left space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-da-green/40 text-ink text-xs font-bold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-ink"></span>
+                        Étudiante en Communication
+                    </div>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink">
+                        Bienvenue sur mon portfolio
+                    </h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-ink/90 max-w-2xl">
+                        Bonjour, je m'appelle Louise Franck, j'ai 20 ans, et je suis en première année de communication à la Haute École de la Province de Liège. Voici un petit aperçu de mes compétences et des divers projets que j'ai entrepris (par initiative personnelle et dans le cadre de mes études).
+                    </p>
+                    <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+                        <button onclick="switchTab('productions')" class="px-5 py-2.5 rounded-full bg-da-yellow hover:brightness-95 text-ink font-bold text-sm shadow-sm transition flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                            Découvrir mes projets et créations
+                        </button>
+                        <button onclick="switchTab('apropos')" class="px-5 py-2.5 rounded-full bg-da-blue/60 hover:bg-da-blue text-ink font-bold text-sm transition flex items-center gap-2">
+                            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                            Mes valeurs & convictions
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations personnelles (Badges) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-da-blue/30 border border-da-blue rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-white/80 flex items-center justify-center flex-shrink-0 text-ink shadow-sm">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] uppercase tracking-wider text-ink/60 font-bold">Localisation</p>
+                        <p class="text-sm font-bold text-ink truncate">Theux, Liège, Belgique</p>
+                    </div>
+                </div>
+
+                <a href="mailto:louise.franck@student.hepl.be" class="bg-da-pink/25 border border-da-pink/60 rounded-2xl p-4 flex items-center gap-3.5 hover:bg-da-pink/40 transition">
+                    <div class="w-10 h-10 rounded-xl bg-white/80 flex items-center justify-center flex-shrink-0 text-ink shadow-sm">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] uppercase tracking-wider text-ink/60 font-bold">Email</p>
+                        <p class="text-xs sm:text-sm font-bold text-ink truncate">louise.franck@student.hepl.be</p>
+                    </div>
+                </a>
+
+                <a href="https://www.instagram.com/_louise_franck_/" target="_blank" rel="noopener noreferrer" class="bg-da-yellow/25 border border-da-yellow/70 rounded-2xl p-4 flex items-center justify-between gap-3 hover:bg-da-yellow/45 transition group">
+                    <div class="min-w-0">
+                        <p class="text-[11px] uppercase tracking-wider text-ink/60 font-bold">Instagram</p>
+                        <p class="text-sm font-bold text-ink truncate">@_louise_franck_</p>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-full bg-white text-ink text-xs font-bold shadow-sm group-hover:bg-da-yellow transition flex-shrink-0 flex items-center gap-1">
+                        Voir
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </span>
+                </a>
+
+                <div class="bg-da-green/35 border border-da-green rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-white/80 flex items-center justify-center flex-shrink-0 text-ink shadow-sm">
+                        <i data-lucide="cake" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] uppercase tracking-wider text-ink/60 font-bold">Date de naissance</p>
+                        <p class="text-sm font-bold text-ink">18/12/2006 (20 ans)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartes Formation & Compétences -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- FORMATION -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-t-8 border-da-pink flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="p-2.5 rounded-xl bg-da-pink/25 text-ink">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </span>
+                            <h3 class="font-title text-2xl sm:text-3xl font-bold tracking-wide">FORMATION</h3>
+                        </div>
+                        <div class="bg-cream rounded-2xl p-5 border border-ink/5 space-y-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-da-pink/30 text-ink text-xs font-bold">2025</span>
+                            <h4 class="font-title text-xl font-bold text-ink">CESS - Enseignement secondaire général</h4>
+                            <p class="text-sm text-ink/85">Option sciences sociales</p>
+                            <p class="text-sm text-ink/70 italic flex items-center gap-1.5 pt-1">
+                                <i data-lucide="school" class="w-4 h-4"></i>
+                                Établissement : Saint-Raphael Remouchamps
+                            </p>
+                        </div>
+                        <div class="bg-da-blue/20 rounded-2xl p-5 border border-da-blue/40 space-y-1.5 mt-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-da-blue/60 text-ink text-xs font-bold">En cours</span>
+                            <h4 class="font-title text-lg font-bold text-ink">1ère année de Communication</h4>
+                            <p class="text-sm text-ink/75 italic">Haute École de la Province de Liège (HEPL)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMPÉTENCES -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-t-8 border-da-yellow">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="p-2.5 rounded-xl bg-da-yellow/30 text-ink">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </span>
+                        <h3 class="font-title text-2xl sm:text-3xl font-bold tracking-wide">COMPÉTENCES</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Savoir-être -->
+                        <div>
+                            <h4 class="font-bold text-sm uppercase tracking-wider text-ink/60 mb-3 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-da-yellow"></span> Savoir-être
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-da-yellow/25 text-ink text-sm border border-da-yellow/50">Adaptabilité</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-da-yellow/25 text-ink text-sm border border-da-yellow/50">Sens du contact</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-da-yellow/25 text-ink text-sm border border-da-yellow/50">Organisation et autonomie</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-da-yellow/25 text-ink text-sm border border-da-yellow/50">Ponctualité et rigueur</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-da-yellow/25 text-ink text-sm border border-da-yellow/50">Respect des consignes</span>
+                            </div>
+                        </div>
+
+                        <!-- Langues -->
+                        <div>
+                            <h4 class="font-bold text-sm uppercase tracking-wider text-ink/60 mb-3 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-da-green"></span> Langues
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="bg-da-green/25 rounded-2xl p-3.5 border border-da-green/60">
+                                    <p class="font-bold text-sm text-ink">Français</p>
+                                    <p class="text-xs text-ink/80 mt-0.5">Langue maternelle</p>
+                                </div>
+                                <div class="bg-da-green/25 rounded-2xl p-3.5 border border-da-green/60">
+                                    <p class="font-bold text-sm text-ink">Anglais</p>
+                                    <p class="text-xs text-ink/80 mt-0.5">Niveau intermédiaire (B1)</p>
+                                </div>
+                                <div class="bg-da-green/25 rounded-2xl p-3.5 border border-da-green/60">
+                                    <p class="font-bold text-sm text-ink">Néerlandais</p>
+                                    <p class="text-xs text-ink/80 mt-0.5">Notions de base</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Informatique -->
+                        <div>
+                            <h4 class="font-bold text-sm uppercase tracking-wider text-ink/60 mb-3 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-da-blue"></span> Informatique
+                            </h4>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-ink/90">
+                                <li class="flex items-start gap-2 bg-da-blue/20 p-3 rounded-xl">
+                                    <i data-lucide="check" class="w-4 h-4 text-ink mt-0.5 flex-shrink-0"></i>
+                                    <span>Bonne maîtrise des outils informatiques courants</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-da-blue/20 p-3 rounded-xl">
+                                    <i data-lucide="check" class="w-4 h-4 text-ink mt-0.5 flex-shrink-0"></i>
+                                    <span>Word, Excel et Canva</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-da-blue/20 p-3 rounded-xl">
+                                    <i data-lucide="check" class="w-4 h-4 text-ink mt-0.5 flex-shrink-0"></i>
+                                    <span>Utilisation de logiciels variés dans un cadre scolaire</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-da-blue/20 p-3 rounded-xl">
+                                    <i data-lucide="check" class="w-4 h-4 text-ink mt-0.5 flex-shrink-0"></i>
+                                    <span>Apprentissage rapide d’un nouveau logiciel</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPÉRIENCES -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-t-8 border-da-green">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="p-2.5 rounded-xl bg-da-green/40 text-ink">
+                        <i data-lucide="briefcase" class="w-6 h-6"></i>
+                    </span>
+                    <h3 class="font-title text-2xl sm:text-3xl font-bold tracking-wide">EXPÉRIENCES</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Exp 1 -->
+                    <div class="bg-cream rounded-2xl p-5 border border-ink/5 flex flex-col">
+                        <span class="self-start px-3 py-1 rounded-full bg-da-yellow/40 text-ink text-xs font-bold mb-3">2025 - 2026</span>
+                        <h4 class="font-title text-xl font-bold text-ink mb-3">Service en salle dans un restaurant local</h4>
+                        <ul class="space-y-1.5 text-sm text-ink/85 list-disc pl-4">
+                            <li>Accueil et installation des clients</li>
+                            <li>Prise de commandes</li>
+                            <li>Service des boissons et des plats</li>
+                            <li>Débarrassage et entretien de la salle</li>
+                            <li>Travail en équipe</li>
+                        </ul>
+                    </div>
+
+                    <!-- Exp 2 -->
+                    <div class="bg-cream rounded-2xl p-5 border border-ink/5 flex flex-col">
+                        <span class="self-start px-3 py-1 rounded-full bg-da-pink/35 text-ink text-xs font-bold mb-3">2026</span>
+                        <h4 class="font-title text-xl font-bold text-ink mb-3">Mission de bénévolat pour Cadevent</h4>
+                        <ul class="space-y-1.5 text-sm text-ink/85 list-disc pl-4">
+                            <li>Travail en équipe avec les autres bénévoles et les organisateurs</li>
+                            <li>Conseil et accompagnement personnalisé selon les besoins des personnes</li>
+                            <li>Réponse aux questions et transmission d’informations pratiques</li>
+                            <li>Communication avec un public non francophone</li>
+                        </ul>
+                    </div>
+
+                    <!-- Exp 3 -->
+                    <div class="bg-cream rounded-2xl p-5 border border-ink/5 flex flex-col">
+                        <span class="self-start px-3 py-1 rounded-full bg-da-blue/50 text-ink text-xs font-bold mb-3">2025</span>
+                        <h4 class="font-title text-xl font-bold text-ink mb-1">Stage d’immersion en école maternelle et primaire</h4>
+                        <p class="text-xs italic text-ink/60 mb-3">Dans le cadre d’une formation orientée vers les sciences sociales</p>
+                        <ul class="space-y-1.5 text-sm text-ink/85 list-disc pl-4">
+                            <li>Observation du travail des enseignants</li>
+                            <li>Participation à l’encadrement des élèves</li>
+                            <li>Interaction avec des enfants de différents âges</li>
+                            <li>Aide lors des activités pédagogiques</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ONGLET 2 : MES PRODUCTIONS ==================== -->
+        <section id="tab-productions" class="tab-panel hidden space-y-8">
+
+            <!-- En-tête de la section (masqué quand un projet est ouvert) -->
+            <div id="productions-header" class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink">Mes productions</h2>
+            </div>
+
+            <!-- Grille des 7 projets -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 1. Affiche -->
+                <article onclick="openProject('affiche')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 hover:shadow-md transition-all duration-300 flex flex-col">
+                    <div class="h-3 bg-da-yellow"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-da-yellow/40 text-ink text-xs font-bold">Projet scolaire</span>
+                                <span class="px-3 py-1 rounded-full bg-da-yellow/20 text-ink/80 text-xs font-bold">Format A4</span>
+                            </div>
+                            <i data-lucide="image" class="w-5 h-5 text-ink/50 group-hover:text-ink transition flex-shrink-0"></i>
+                        </div>
+                        <h3 class="font-title text-2xl font-bold text-ink mb-2 group-hover:underline">Affiche</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed flex-grow">
+                            Affiche promotionnelle pour un festival musical : « Harmonie sonore ». Travail scolaire réalisé avec Canva.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-bold text-ink">
+                            <span>Ouvrir le projet</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Charte visuelle -->
+                <article onclick="openProject('charte')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 hover:shadow-md transition-all duration-300 flex flex-col">
+                    <div class="h-3 bg-da-green"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-da-green/50 text-ink text-xs font-bold">Projet scolaire</span>
+                                <span class="px-3 py-1 rounded-full bg-da-green/25 text-ink/80 text-xs font-bold">Format A4</span>
+                            </div>
+                            <i data-lucide="palette" class="w-5 h-5 text-ink/50 group-hover:text-ink transition flex-shrink-0"></i>
+                        </div>
+                        <h3 class="font-title text-2xl font-bold text-ink mb-2 group-hover:underline">Charte visuelle</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed flex-grow">
+                            Charte visuelle pour une entreprise de livraison écoresponsable de nourriture : « Fresh&Go ».
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-bold text-ink">
+                            <span>Ouvrir le projet</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Article - Féminisme et misandrie -->
+                <article onclick="openProject('article-feminisme')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 hover:shadow-md transition-all duration-300 flex flex-col">
+                    <div class="h-3 bg-da-pink"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-da-pink/40 text-ink text-xs font-bold">Initiative personnelle</span>
+                                <span class="px-3 py-1 rounded-full bg-da-pink/20 text-ink/80 text-xs font-bold">Article complet</span>
+                            </div>
+                            <i data-lucide="book-open" class="w-5 h-5 text-ink/50 group-hover:text-ink transition flex-shrink-0"></i>
+                        </div>
+                        <h3 class="font-title text-xl font-bold text-ink mb-2 group-hover:underline">Article — Féminisme et misandrie, démêler le vrai du faux</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed flex-grow">
+                            Analyse historique, sociologique et factuelle distinguant féminisme et misandrie, avec sources et chiffres européens.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-bold text-ink">
+                            <span>Lire l’article</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Article - Bilan désastreux des forces de police -->
+                <article onclick="openProject('article-police')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 hover:shadow-md transition-all duration-300 flex flex-col">
+                    <div class="h-3 bg-da-blue"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-da-blue/60 text-ink text-xs font-bold">Initiative personnelle</span>
+                                <span class="px-3 py-1 rounded-full bg-da-blue/30 text-ink/80 text-xs font-bold">Article complet</span>
+                            </div>
+                            <i data-lucide="file-text" class="w-5 h-5 text-ink/50 group-hover:text-ink transition flex-shrink-0"></i>
+                        </div>
+                        <h3 class="font-title text-xl font-bold text-ink mb-2 group-hover:underline">Article — Bilan désastreux des forces de police françaises : comment en est-on arrivé là ?</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed flex-grow">
+                            Enquête et récit autour des mobilisations de l’automne 2026, du maintien de l’ordre et de la théorie de Max Weber.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-bold text-ink">
+                            <span>Lire l’article</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Production engagée -->
+                <article onclick="openProject('slam')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 hover:shadow-md transition-all duration-300 flex flex-col">
+                    <div class="h-3 bg-da-yellow"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-da-yellow/40 text-ink text-xs font-bold">Initiative personnelle</span>
+                                <span class="px-3 py-1 rounded-full bg-da-yellow/20 text-ink/80 text-xs font-bold">Slam &amp; Post Instagram</span>
+                            </div>
+                            <i data-lucide="mic" class="w-5 h-5 text-ink/50 group-hover:text-ink transition flex-shrink-0"></i>
+                        </div>
+                        <h3 class="font-title text-2xl font-bold text-ink mb-2 group-hover:underline">Production engagée</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed flex-grow">
+                            Écriture et présentation d’un discours/slam lors de la journée « Bouches Émissaires - Jeunesses Éveillées » (Scan-R, 2026).
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-bold text-ink">
+                            <span>Découvrir le slam</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Campagne promotionnelle -->
+                <article onclick="openProject('campagne')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 hover:shadow-md transition-all duration-300 flex flex-col">
+                    <div class="h-3 bg-da-pink"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-da-pink/40 text-ink text-xs font-bold">Projet scolaire</span>
+                                <span class="px-3 py-1 rounded-full bg-da-pink/20 text-ink/80 text-xs font-bold">2 A4 + 4 Instagram</span>
+                            </div>
+                            <i data-lucide="layout-grid" class="w-5 h-5 text-ink/50 group-hover:text-ink transition flex-shrink-0"></i>
+                        </div>
+                        <h3 class="font-title text-2xl font-bold text-ink mb-2 group-hover:underline">Campagne promotionnelle</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed flex-grow">
+                            Charte visuelle et campagne promotionnelle pour la bibliothèque « La boîte aux histoires » : Une soirée avec Camille Durand.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-bold text-ink">
+                            <span>Ouvrir le projet</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Critique littéraire -->
+                <article onclick="openProject('critique')" class="group cursor-pointer bg-white rounded-3xl overflow-hidden shadow-sm border border-ink/5 hover:shadow-md transition-all duration-300 flex flex-col">
+                    <div class="h-3 bg-da-green"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-da-green/50 text-ink text-xs font-bold">Projet scolaire</span>
+                                <span class="px-3 py-1 rounded-full bg-da-green/25 text-ink/80 text-xs font-bold">Critique &amp; Couverture</span>
+                            </div>
+                            <i data-lucide="book-open-check" class="w-5 h-5 text-ink/50 group-hover:text-ink transition flex-shrink-0"></i>
+                        </div>
+                        <h3 class="font-title text-2xl font-bold text-ink mb-2 group-hover:underline">Critique littéraire</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed flex-grow">
+                            Gloire et abondance : « cette vie qui m'était due » — critique du roman <em>Célèbre</em> de Maud Ventura.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-bold text-ink">
+                            <span>Lire la critique</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ==================== VUE DÉTAILLÉE DES PROJETS ==================== -->
+            <div id="project-detail-view" class="hidden space-y-6">
+                <button onclick="closeProject()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-ink/15 hover:bg-da-blue/30 text-ink font-bold text-sm shadow-sm transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Retour aux productions
+                </button>
+
+                <!-- Détail 1 : Affiche -->
+                <div id="detail-affiche" class="project-detail hidden bg-white rounded-3xl p-6 sm:p-10 shadow-sm border-t-8 border-da-yellow">
+                    <span class="inline-block px-3 py-1 rounded-full bg-da-yellow/35 text-ink text-xs font-bold mb-3">Travail scolaire • Canva</span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink mb-4">Affiche — Harmonie sonore</h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-ink/85 max-w-3xl mb-8">
+                        Affiche promotionnelle pour un festival musical : « Harmonie sonore ». Travail scolaire, réalisé avec Canva, consignes pour informations à mettre sur l’affiche. Évènement fictif.
+                    </p>
+                    <div class="max-w-md mx-auto">
+                        <div id="slot-affiche-1" class="aspect-[210/297] w-full rounded-2xl border border-da-yellow bg-cream overflow-hidden p-2"><img src="images/affiche.jpg" alt="Affiche — Harmonie sonore" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                    </div>
+                </div>
+
+                <!-- Détail 2 : Charte visuelle -->
+                <div id="detail-charte" class="project-detail hidden bg-white rounded-3xl p-6 sm:p-10 shadow-sm border-t-8 border-da-green">
+                    <span class="inline-block px-3 py-1 rounded-full bg-da-green/45 text-ink text-xs font-bold mb-3">Identité visuelle</span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink mb-4">Charte visuelle — Fresh&Go</h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-ink/85 max-w-3xl mb-8">
+                        Charte visuelle pour une entreprise de livraison écoresponsable de nourriture : « Fresh&Go ».
+                    </p>
+                    <div class="max-w-md mx-auto">
+                        <div id="slot-charte-1" class="aspect-[210/297] w-full rounded-2xl border border-da-green bg-cream overflow-hidden p-2"><img src="images/charte.jpg" alt="Charte visuelle — Fresh&Go" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                    </div>
+                </div>
+
+                <!-- Détail 3 : Article Féminisme et misandrie -->
+                <div id="detail-article-feminisme" class="project-detail hidden bg-white rounded-3xl p-6 sm:p-12 shadow-sm border-t-8 border-da-pink">
+                    <span class="inline-block px-3 py-1 rounded-full bg-da-pink/35 text-ink text-xs font-bold mb-4">Article de fond</span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink mb-6">Féminisme et misandrie, démêler le vrai du faux</h2>
+
+                    <div class="article-prose text-sm sm:text-base text-ink/90 max-w-4xl">
+                        <p>Le féminisme, les inégalités de genre et les droits des femmes sont des sujets au cœur de notre actualité.</p>
+                        <p>Bien que des thématiques féministes soient fréquemment abordées, le féminisme reste un sujet qui fait débat.
+Pour cause : ce concept reste flou pour de nombreuses personnes, ce qui laisse la possibilité à des politiques ou mouvements anti-sociaux de propager des idées fausses sur le combat historique qu’est la lutte pour l'égalité des genres.
+À cela s’ajoute le terme “misandrie”, portant son lot de préjugés lui aussi.</p>
+                        <p>Une des techniques les plus fréquemment utilisée pour décrédibiliser et délégitimiser le féminisme est de le confondre avec la misandrie.</p>
+                        <p>Ces deux concepts, bien que très différents sont très importants pour comprendre l’actualité et la politique actuelle et passée.</p>
+                        <p>C’est pourquoi, dans cet article, je vais analyser, illustrer et expliquer le plus factuellement possible ces deux concepts afin que vous puissiez y voir plus clair.</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-pink">Définitions</h2>
+                        <p>Le féminisme est un ensemble de mouvements et d'idées politiques, sociales et culturelles. Qui a pour objectif de promouvoir l'égalité entre les femmes et les hommes, en militant pour les droits des femme. Et ce, sur le principe fondamental que les hommes et les femmes sont égaux et doivent être considérés comme tels dans la société (définition wikipédia).</p>
+                        <p>La misandrie désigne un sentiment de mépris ou d'hostilité envers les hommes. C'est l'antonyme de philandrie, et sémantiquement le correspondant inverse de la misogynie (sentiment de mépris ou d'hostilité à l'égard des femmes) (définition wikipédia).</p>
+                        <p>Mais avant de réellement distinguer ces deux concepts, concentrons nous sur l’histoire du féminisme.</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-pink">Le féminisme à travers les siècles</h2>
+
+                        <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Un concept vieux de 2 000 ans</h3>
+                        <p>Les premières idées et pensées féministes répertoriées datent du VIIe siècle av. J.-C. (Soit, durant l’Antiquité) (4).</p>
+                        <p>Sappho, poétesse de l'île de Lesbos, ayant vécu au VIIe siècle av. J.-C., exprime dans son œuvre une subjectivité féminine forte, célébrant l'amour, le désir et les relations entre femmes, hors du contrôle direct des discours masculins traditionnels (4).</p>
+                        <p>Euripide, célèbre dramaturge du Ve siècle av. J.-C., donne une voix poignante à ses héroïnes qui décrivent l'injustice de leur condition, la violence du mariage patriarcal ou la duplicité des hommes, dans nombres de ses tragédies grecques (comme Médée ou Les Troyennes) (4).</p>
+                        <p>Platon, philosophe grec du IVe siècle av. J.-C., décrit dans : “Livre V, La République", des idées très audacieuse pour son époque : les femmes possèdent les mêmes capacités naturelles que les hommes pour gouverner et faire la guerre, et doivent donc recevoir la même éducation et accéder aux mêmes fonctions politiques. C'est l'un des premiers textes théoriques envisageant l'égalité des sexes dans la cité (5).</p>
+                        <p>Dans l'Égypte antique, les femmes (en particulier de l'aristocratie ou les reines comme Hatchepsout, Néfertiti ou Cléopâtre) disposaient de réels droits juridiques. Elles pouvaient posséder des biens, signer des contrats, exercer des métiers et intenter une action en justice ou se défendre lors d'un procès sans tuteur obligatoire (6).</p>
+
+                        <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Les grands évènements et mouvements</h3>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1791 : France</h4>
+                        <p>Olympe de Gouges publie “La Déclaration des droits de la femme et de la citoyenne”, Le premier écrit ouvertement féministe, qui avait pour objectif de réclamer l'égalité des droits juridiques, civils et politiques entre les sexes.</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1792 : Angleterre</h4>
+                        <p>Mary Wollstonecraft publie “Vindication of the Rights of Woman”, et pose les bases philosophiques de l'émancipation intellectuelle et de l'accès à l'éducation des femmes.</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1803 : Angleterre</h4>
+                        <p>Emmeline Pankhurst fonde le célèbre mouvement militant féministe : “Les suffragettes”, qui souhaitent que la couronne britanique reconnaisent le droit de vote des femmes. Ce mouvement à pour devise "Deeds, not words" (Des actes, pas des mots). C’est pourquoi, à l’instar du mouvement “Les suffragistes (7)”, les suffragettes ont adopté des méthodes beaucoup plus radicales et spectaculaires dans le but de faire le plus de bruit, et d'être enfin écoutées par les autorités politiques (8).</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">De fin XIXe siècle à 1945 : Europe et États-Unis</h4>
+                        <p>La première vague de protestation féministe, celle-ci se concentre sur l'obtention des droits civiques, de l'éducation et du droit de vote (obtenu en 1920 aux États-Unis, en 1944 en France, en 1948 en Belgique) (9).</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1960-1970 : France</h4>
+                        <p>Une seconde vague militante, amenée et guidée par le néo féminisme et le mouvement de libération des femmes (MLF). Elle porte sur la reprise du controle des femmes sur leurs corps, leur sexualité, leur droit à la contraception et la modification de la légalisation sur le droit à l'avortement (10).</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1975 : France</h4>
+                        <p>La ministre de la santé Simone Veil, prend la parole le 26 novembre 1974, dans un discours historique ou elle présente un projet de réforme de loi sur le droit à l’IVG. Cette loi sera nommée “la loi veil”, est promulguée le 17 janvier 1975.</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">Les années 90 : Échelle mondiale</h4>
+                        <p>La troisième grande vague d’idées féministe, contrairement aux deux précedentes, celle-ci regroupe des revendications assez hétérogènes. Cette “vague” est menée par des femmes issues de milieux, pays, cultes, cultures, origines, genre, et/ou orientations sexuelles différentes. La lutte pour l’égalité des genres et les droits de la femmes s'étend alors sur une grande partie du globe. Cela va notamment permettre de rendre visibles des femmes jusqu’alors invisibilisées dans l’histoire des féminismes et de leurs combats, en mettant en avant l’intersectionnalité (11) des discriminations subies par les femmes (12).</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">2010 : Échelle mondiale</h4>
+                        <p>C’est à l'essor du numérique, des nouveaux moyens de communication et des réseaux sociaux, qu'apparaît la quatrième vague de féminisme. Cette vague dénonce notamment les violences (physiques et mentales) sexistes et sexuelles. C’est également le début des témoignages et récits personnels de personnes victimes ou ayant été victimes de ces violences. Cette “vague” avait pour objectif de sensibiliser les jeunes, et de déconstruire les stéréotypes de genre profondément enracinés dans notre société. Les violences intrafamiliales et conjugales sont particulièrement mises en avant, et de nombreux mouvements féministes dénoncent et mettent en lumière les féminicides et violences de genre (12).</p>
+
+                        <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">L’utilisation du mot : “Féminisme”</h3>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1870 : un terme médical péjoratif</h4>
+                        <p>le mot “féminisme” apparaît dans le vocabulaire médical, et désigne (de manière péjorative) : “le retard de développement ou la perte de virilité chez certains hommes” (13).</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1872 : un concept utilisé en littérature (péjoratif)</h4>
+                        <p>l'écrivain Alexandre Dumas fils utilise le mot “féministe” dans son ouvrage L'Homme-femme pour désigner les hommes qui soutiennent les droits des femmes (14).</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1882 : La réappropriation militante</h4>
+                        <p>La militante française Hubertine Auclert (fondatrice du mouvement “les suffragettes”) décide d’utiliser ce mot (qui jusque-là avait toujours porté une connotation péjorative) pour qualifier son combat politique et revendiquer le droit de vote des femmes (14).</p>
+
+                        <p>Bon, maintenant que nous avons une idée beaucoup plus claire du concept de féminisme, et de son histoire, nous pouvons revenir au sujet de cet article : différencier “féminisme” de “misandrie”.</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-pink">Distinction des deux concepts</h2>
+                        <p>La limite paraît floue pour certains, entre “féminisme” et “extrémisme” (misandrie). Beaucoup de personnes pense qu’etre féministe, c’est “détester les hommes”, “penser que les femmes sont meilleures que les hommes”. Ce sont des idées reçues très fréquentes.</p>
+                        <p>Pourtant, comme vous l’avez probablement compris, le féminisme est une lutte visant à égaliser les droits entre les femmes et les hommes. Il n’as jamais été question de mettre la femme “au dessus” des hommes.</p>
+                        <p>La misandrie quant à elle, est un concept assez complexe. Il ne s'agit pas simplement de “les femmes sont mieux que les hommes”. La misandrie est une posture politique, un sentiment de haine et de rejet envers la gente masculine. Cette position, qui paraît plutôt radicale, est en réalité une réaction d'autodéfense face au sexisme systémique et aux violences sexistes que subissent les femmes depuis la nuit des temps. Est-il si étonnant qu’un groupe d’individus ayant été persécuté et violenté depuis tant de siècles, et ce, dans la quasi totalité des civilisations ayant habité la terre, développe un sentiment de haine et de rejet envers ceux qui les ont opprimés et qui, à l’heure d’aujourd’hui continuent de suivres ces schémas ?</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-pink">La misandrie, est-elle légitime ?</h2>
+                        <p>Bien que nous n’ayont pas de témoignages écrits datant de l’antiquité et du moyen age conceranant les violences dont étaient victiments les femmes, les légendes et récis mythologiques ont souvant été utilisés comme mise en garde pour les femme. Et sont donc la preuve que les femmes de ces époque subissait déjà les vices de la gente masculine.</p>
+                        <p>Par exemple, vous connaissez peut-être l’histoire des sorcières de Salem. Durant le moyen âge, des dizaines de femmes ont été accusées de sorcellerie, et exécuté pour cette raison. L'Église catholique (dirigée par des hommes) avait le pouvoir de condamner à mort des femmes, sans leur laisser la possibilité de se défendre, et en se basant sur des critères ridicules (cheveux roux, bonne capacité oratoire, belle chevelure, belle peau, tache de naissance, ...) (15).</p>
+                        <p>Une autre démonstration très ancienne de ces violences, est la célèbre légende de Méduse (la version d'Ovide). Méduse était une prêtresse du temple d’Athéna.. Le dieu Poséidon abusa sexuellement d'elle, dans l’enceinte même du temple de la déesse. Furieuse de cette profanation, Athéna punit Méduse en transformant sa chevelure en serpents et en rendant son visage si horrible que son simple regard transforme les hommes en pierre. Cette légende, bien que fictive, estt le reflet de la condition de la femme à cette époque (16).</p>
+                        <p>Des récits, histoires, légendes et comptes similaires, il y en à des milliers, datant d’époque et de continents très variés. Il est donc fort compréhensible que les femmes aient développé une méfiance quasi automatique envers les hommes. Et dans certains cas, cette méfiance se traduit par un sentiment de haine envers leurs oppresseurs depuis toujours.</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-pink">Mais pourquoi le féminisme est-il toujours d’actualité ?</h2>
+                        <p>La légitimité et l’utilité des mouvements, associations et manifestations féministes sont souvent remises en question sous prétexte que : “de nous jours vous avez beaucoup plus de droits qu’avant, pourquoi vous vous fatiguez, profitez !”</p>
+                        <p>L’idée serait que, en tant que femme au XXIe siècle, nous bénéfissions de nombreux droits, aqcuis durement au fil des luttes et mouvements féministes. Qu’il est donc inutile et ridicule de continuer à se battre pour l’égalité des genres. Qu’il vaut mieux se “détendre” et “profiter” de nos libertés.</p>
+                        <p>Tout d’abord, non. Les femmes (en Europe occidentale) ne jouissent toujours pas des mêmes droits et libertés que les hommes.</p>
+                        <ul>
+                            <li>Selon une étude publiée par le parlement européen, en mai 2026, plus de 1 000 femmes sont victimes de féminicides (17) chaques années.</li>
+                            <li>La moyenne de l'écart salarial brut non ajusté en Europe (en 2026) est de 11,1 % (11,1% en plus pour les hommes)(18).</li>
+                            <li>Le taux d'emploi (en 2024) était de 70,8 % pour les femmes contre 80,8 % pour les hommes (18).</li>
+                            <li>En 2025, l'UE avait un indice moyen d’égalité de genre (19) de 0,634 (sachant que selon l'échelle de mesure de cet indice : 0 = égalité parfaite, 1 = inégalité totale) (18).</li>
+                        </ul>
+                        <p>Et pour ce qui est de l’aspect sociologique des inégalités de genre, le bilan n’est guère plus réjouissant.</p>
+                        <ul>
+                            <li>De nombreuses études et enquêtes, ont révélé que les hommes faisant partie des plus jeunes générations (notamment de la génération Z) penchent de plus en plus vers des opinions plus conservateurs quant à l'indépendance des femmes ou le partage des tâches parentales (alors que les générations plus âgées penchaient plutôt vers la tendance inverse)(20).</li>
+                            <li>Selon les données de l'Observatoire National de la Délinquance et des Réponses Pénales, environ un quart des femmes déclarent avoir peur de sortir seules la nuit. La crainte principale repose sur la possibilité d'être suivies, insultées, agressées physiquement ou sexuellement (21).</li>
+                        </ul>
+                        <p>De plus, le sujet des violences faites aux femmes est constamment remis sur le tapis. Pour cause : de nouvelles affaires, scandales, enquêtes et témoignages de victimes de violences sexistes éclatent plusieurs fois par an. Pour en citer les plus connus : L'affaire des viols de Mazan (France), L'affaire Liana (France), Le baiser forcé durant la Coupe du monde féminine de football (Espagne) , Le ciblage des femmes politiques (Europe), L'affaire Cornell (États-Unis), ...</p>
+
+                        <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Nos droits ne sont jamais garantis</h3>
+                        <p>Enfin, je voudrais terminer cet article en vous parlant de la situation des femmes Afghanes. Leur histoire est la parfaite illustration que des droits que nous pensons acquis, peuvent au final nous être retirés à tout moment.</p>
+                        <p>Les Afghanes ont été parmi les premières femmes du Moyen-Orient à obtenir des droits civiques et sociétaux :</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1920 (22) :</h4>
+                        <ul>
+                            <li>Abolition et interdiction des mariages forcés (de jeunes femmes mineures)</li>
+                            <li>Les femmes obtiennent l’accès à l'éducation</li>
+                        </ul>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1960 - 1970 (22) :</h4>
+                        <ul>
+                            <li>Les femmes obtiennent le droit de vote</li>
+                            <li>Les Afghanes ont la possibilité de se présenter à une élection politique</li>
+                            <li>Abolition de l’obligation de porter le voile dans l'espace public</li>
+                            <li>Leurs droits deviennent similaires aux hommes, les inégalités de genre sont de moins en moins présentes.</li>
+                        </ul>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">1996 - 2001 : la descente aux enfers</h4>
+                        <p>En 1996, les talibans s’imposent au pouvoir en Afghanistan (22). Le terme “talibans” désignes un mouvement apprus en en 1994, dans le contexte de la guerre civile afghane, qui prône un islam sunnite radical et traditionaliste, rejette la démocratie, les droits humains universels et les libertés individuelles (23).</p>
+                        <p>L’arrivée au pouvoir des talibans en Afghanistan signe la fin des droits des femmes Afghanes.</p>
+                        <ul>
+                            <li>L'école est strictement interdite aux filles de plus de 12 ans (24).</li>
+                            <li>Les femmes ont été bannies de la grande majorité des emplois publics (notamment médecine et l'enseignement supérieur (25).</li>
+                            <li>Elles doivent obligatoirement être accompagnées d'un tuteur masculin si elles souhaitent sortir dehors (26).</li>
+                            <li>Selon les données d'ONU Femmes, la moitié des Afghanes ne sortent de chez elles qu'une ou deux fois par mois (26).</li>
+                            <li>L'accès aux parcs, salles de sport, bains publics et salons de beauté leur est formellement interdit (27).</li>
+                            <li>Le port du voile intégral est obligatoire (28).</li>
+                            <li>Elles ont l’interdiction de s'exprimer dans les espaces publics et dans les médias (28).</li>
+                        </ul>
+                        <p>Si vous aviez demandé aux femmes Afghanes dans les années 60, à quoi leur vie ressemblerait en 2026, aucunes n’aurait pu imaginer un tel avenir. Aucunes n'auraient pu croire perdre tous leurs droits, et devenir les femmes ayant le moins de droits dans le monde.</p>
+                        <p>Et c’est précisément pour cela que le féminisme reste toujours nécessaire, même dans les pays et régimes ou les femmes ont obtenu des droits similaires à ceux des hommes.</p>
+
+                        <!-- Citation en exergue -->
+                        <blockquote class="my-8 p-6 sm:p-8 rounded-2xl bg-da-pink/20 border-l-4 border-da-pink">
+                            <p class="font-title text-xl sm:text-2xl italic text-ink mb-2">
+                                « Just because you have rights today does not mean that you will have rights tomorrow »
+                            </p>
+                            <p class="text-base sm:text-lg text-ink/90 mb-3">
+                                « Ce n’est pas parce que vous avez des droits aujourd’hui que vous les aurez encore demain. »
+                            </p>
+                            <footer class="text-sm font-bold text-ink/70">— Sheryl Lee Ralph</footer>
+                        </blockquote>
+
+                        <p>Je souhaite conclure cet article par un citation qui m’a personnellement fort marquée, et qui reflète parfaitement la nécessité du féminisme :</p>
+                        <p>Cette citation est tirée du célèbre discours de Sheryl Lee Ralph, prononcé lors du dîner national de la Human Rights Campaign en 2022. Son discours était une mise en garde contre la complaisance face aux acquis sociaux. Elle rappelait ainsi que les libertés civiles et les droits humains ne sont jamais définitivement garantis et exigent une vigilance constante. Ce discour parlais des droits des communautés queer, mais cette citation est maintenant frécamment utilisée pour illustrer les divers mouvements sociaux à travers le monde. Cette citation souligne la fragilité du progrès social face aux risques de recul politique ou budgétaire (29).</p>
+
+                        <!-- Sources et crédits repliables -->
+                        <details class="mt-8 bg-cream rounded-2xl p-5 border border-ink/10">
+                            <summary class="font-bold cursor-pointer text-ink flex items-center gap-2">
+                                <i data-lucide="book-marked" class="w-4 h-4"></i>
+                                Voir les 29 notes &amp; sources bibliographiques
+                            </summary>
+                            <ol class="list-decimal pl-5 mt-4 space-y-1.5 text-xs text-ink/80 break-words">
+                                <li>Féminisme. (2026, 30 septembre). Dans Wikipédia. https://fr.wikipedia.org/w/index.php?title=F%C3%A9minisme&amp;oldid=239938782</li>
+                                <li>Désigne « l'appréciation, l'amour et la camaraderie des femmes envers les hommes » (Misandrie, 2026).</li>
+                                <li>Misandrie. (2026, 17 octobre). Dans Wikipédia. https://fr.wikipedia.org/w/index.php?title=Misandrie&amp;oldid=240450696</li>
+                                <li>Auffret, S. (2022). Une histoire du féminisme de l'antiquité grecque à nos jours. Alpha.</li>
+                                <li>Platon. (2020). La République : Livre V (G. Leroux, trad.). GF Flammarion. (Ouvrage original publié IVe siècle av. J.-C.)</li>
+                                <li>Place des femmes en Grèce antique. (2026, 24 juillet). Dans Wikipédia. https://fr.wikipedia.org/w/index.php?title=Place_des_femmes_en_Gr%C3%A8ce_antique&amp;oldid=238082612</li>
+                                <li>Désigne « l’organisation militante en faveur du droit de vote des femmes », fondée en 1897 et dirigée par Millicent Fawcett.</li>
+                                <li>France tv culture. (2023, 29 juin). Suffragettes, l'histoire d'une révolte - Culture Prime [Vidéo]. YouTube. https://youtu.be/zABKSFuWTno</li>
+                                <li>Oxfam France. (2025, 3 mars). Le féminisme à travers ses mouvements et combats dans l’Histoire.</li>
+                                <li>Féminisme. (2026, 30 septembre). Dans Wikipédia.</li>
+                                <li>Désigne « la situation de personnes subissant simultanément plusieurs formes de domination, d'oppression ou de discrimination ».</li>
+                                <li>Oxfam France. (2025, 3 mars). Le féminisme à travers ses mouvements et combats dans l’Histoire.</li>
+                                <li>Motos, L. (2026, 10 mars). La « maladie » qui a donné naissance au mot féminisme. BBC News Mundo.</li>
+                                <li>Offen, K. (1987). Sur l'origine des mots « féminisme » et « féministe ». Revue d’histoire moderne et contemporaine, 34(3), 492-496.</li>
+                                <li>Le fil de l’histoire. (2022, 21 juin). « La Main du Diable » : L’Affaire des Sorcières de Salem.</li>
+                                <li>Méduse (mythologie). (2026, 12 octobre). Dans Wikipédia.</li>
+                                <li>Désigne : « l'homicide volontaire d'une femme ou d'une jeune fille en raison de son appartenance au sexe féminin, ou de son genre. »</li>
+                                <li>Lesur, A. (2026, 3 juillet). Égalité entre les femmes et les hommes : Où en est-on dans l'Union européenne ? Toute l’Europe.</li>
+                                <li>L’Indice d'Inégalité de Genre (IIG), créé en 2010 par le PNUD.</li>
+                                <li>France Inter. (2026, 14 mars). Égalité femmes-hommes : Un recul historique chez les plus jeunes [Vidéo]. YouTube.</li>
+                                <li>Delacotte, L. (2018, 26 septembre). Sentiment d'insécurité : Un quart des femmes ont peur de sortir seules. Cosmopolitan.</li>
+                                <li>Weiss, P. (s. d.). Droits des femmes en Afghanistan : Chronologie d'une régression fatale. Marie Claire.</li>
+                                <li>Gobeil, I. (2009, 23 novembre). Les talibans et la peur d'un peuple. Perspective Monde.</li>
+                                <li>France 24. (2026, 15 août). En Afghanistan, cinq ans après le retour de Taliban, les femmes exclues de la société [Vidéo]. YouTube.</li>
+                                <li>ONU Femmes. (2026, 12 août). Questions fréquemment posées : Qu’est-ce qu’être une femme en Afghanistan aujourd’hui ?</li>
+                                <li>ONU Femmes. (2022, 15 août). Gros plan : Les femmes en Afghanistan un an après la prise de contrôle par les taliban.</li>
+                                <li>@lepointfr. Les différentes lois et règles qui limitent la mobilité des femmes afghanes [Vidéo]. Instagram.</li>
+                                <li>TF1 INFO. (2024, 2 septembre). Afghanistan : les femmes sont maintenant tenues au silence en public.</li>
+                                <li>Human Rights Campaign. (2022, 30 octobre). Lisa Ann Walter Presents Sheryl Lee Ralph with HRC's National Ally for Equality Award 2022 [Vidéo]. YouTube.</li>
+                            </ol>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Détail 4 : Article Bilan forces de police -->
+                <div id="detail-article-police" class="project-detail hidden bg-white rounded-3xl p-6 sm:p-12 shadow-sm border-t-8 border-da-blue">
+                    <span class="inline-block px-3 py-1 rounded-full bg-da-blue/50 text-ink text-xs font-bold mb-4">Enquête & Récit</span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink mb-6">Bilan désastreux des forces de polices française : comment à t’on pu en arriver là ?</h2>
+
+                    <div class="article-prose text-sm sm:text-base text-ink/90 max-w-4xl">
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-blue">Le massacre</h2>
+                        <p>Il est 9h, je décide d’aller en manif. À vrai dire, j’ai rien d’autre à faire, mon école est bloquée. Je décide donc de prendre part au mouvement, et lutter pour mes droits. C’est mieux ça que rester chez moi à rien faire après tout.</p>
+                        <p>10h, les rues sont bondées, je n’ai jamais vu de tel rassemblement. Slogans et chants forment un brouhaha harmonieux. Pancartes, drapeaux et banderoles tapissent le paysage. À ma gauche, une Battle d’aura (1), à ma droite, un orchestre anime le rassemblement (2). Les rires, la joie et l’espoir d’un avenir meilleur me font chaud au cœur.</p>
+                        <p>Au loin, un groupe de gendarmes nous surveillent tels des prédateurs à l’affût du moindre signe de faiblesse.</p>
+                        <p>11h, les premiers feux de poubelles, rien de grave après tout, ce n’est que des poubelles… des manifestants prennent des précautions et éloignent les autres du feux, la situation semble sous contrôle. Pourtant, les policiers se rapprochent et nous encerclent, Je ne comprends pas trop, les gens autour de moi crient « ACAB »(3), je les imite et tente de rester calme.</p>
+                        <p>11h30, les charognes passent en chasse, les fumigènes se déchaînent, mes yeux me piquent, ma gorge et mon nez me brûlent, ma vision se brouille. J’ai peur. Je parviens in extremis à m’extirper de ce piège sanglant nommé nasse.</p>
+                        <p>12h, je reprends mon souffle, le brouillard se dissipe, et ma vision m’est petit à petit rendue. Mais j’avoue que j’aurais préféré garder une vue floue plutôt que de voir cette horreur. Étudiants mutilés, mains arrachées, yeux en sang, blessures graves, les pleurs, les cris, et l’épouvante ont remplacé les rires de ce matin. Les médics courent dans tous les sens, mais les policiers leur ont pris leur matériel, ils doivent faire avec le minimum (4). Les ambulanciers ne parviennent pas à atteindre les blessés.</p>
+                        <p>L’odeur ferreuse du sang flotte dans l’air, et pourtant c’est le sentiment d’injustice qui me donne le plus la nausée.</p>
+                        <p>Un peu plus loin, un journaliste, doté d’un micro rouge avec écrit « Cnews » ne fait que filmer les poubelles en feu, alors que les jeunes mutilés se trouvent juste à côté. La violence de l’État ne fait pas autant vendre que trois pauvres poubelles en feu. Et ça les médias l’ont bien compris (5).</p>
+                        <p>13h, je suis un autre groupe de manifestants, des larmes me montent aux yeux. Pas à cause des fumigènes non, à cause de toute cette violence, ce sang versé inutilement, ces vies brisées à jamais.</p>
+                        <p>14h, je vois une femme pleurer dans la rue, je m’approche pour m’assurer qu’elle va bien, elle m’explique avoir fait une fausse couche. Les gaz lacrymos ont eu raison d’elle (6). Si elle est venue manifester, c’est pour que son enfant grandisse dans un monde meilleur. Celui-ci ne verra jamais le jour. Et au lieu de pointer du doigt les fumigènes nocifs, on l’accusera d’avoir été inconsciente.</p>
+                        <p>15h, je rentre chez moi, j’ai traversé la haine, le sang, la peur, la violence et l’injustice, quand je rentre je suis vide, ou plutôt envahie de honte et de dégout. Honte et dégoût de faire partie d’un pays où les politiciens se cachent derrière les forces de l’ordre qui se perdent dans une violence sans nom.</p>
+                        <p>16h, j’ouvre mon téléphone, et…rien. Aucune vidéo prise durant la manifestation. Pourtant j’ai vu des centaines de gens avec leur téléphone à la main, en train de tout filmer, moments de joie, comme actes de violence. Rien. Pas une seule vidéo. C’est comme si toute cette journée n’avait jamais existé, ou plutôt, comme si quelqu’un l’avait effacée (7).</p>
+                        <p class="italic text-ink/75">Vous l’aurez peut-être compris, cette journée, je ne l’ai pas personnellement vraiment vécue. Mais ceci est le récit de milliers de manifestants ces derniers mois.</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-blue">Le phénomène</h2>
+                        <p>Des manifestations de ce type, entre septembre, octobre et novembre 2026, il y en a eu dans toute l’Europe.</p>
+                        <p>En tant que Belge, et étudiante, je n’ai pas échappé à ce phénomène. En Belgique les mobilisations se sont principalement axées contre la hausse du minerval, les différentes réformes de l’enseignement, l’augmentation du coût de la vie, la dégradation de la qualité de vie des étudiants ainsi que le manque de financement accordé à l’enseignement.</p>
+                        <ul>
+                            <li>En Italie, les mobilisations dénonçaient le « bas salaire » et l’augmentation du coût de la vie.</li>
+                            <li>En Grèce, les mobilisations luttaient contre la « vie chère » et le sous-financement de l’éducation.</li>
+                            <li>En Espagne, les mobilisations sont apparues en réponse à la crise du logement (loyers très chers et difficiles d’accès)</li>
+                            <li>Au Portugal, la mobilisation dénonçait le « bas salaire » et revendiquait un accès au logement plus facile.</li>
+                            <li>En Albanie, la lutte était dirigée vers la corruption des élus politiques</li>
+                            <li>En Allemagne, les mobilisations luttaient contre la dégradation des bâtiments scolaires, et des conditions de vie des étudiants (14).</li>
+                        </ul>
+                        <p>En France, le mouvement, porté principalement par les jeunes, revendique la dégradation des conditions de vie des étudiants, causée par une baisse des financements accordés à l’Éducation nationale. Et en règle générale, l’augmentation du coût de la vie (14).</p>
+                        <p>Mais parmi tous ces pays, il y en a un qui ressort tout particulièrement, en raison de la brutalité et de la violence ressortie des manifestations. Ce pays, c’est également la 7e puissance mondiale. La France.</p>
+                        <p>Vous ne me croyez pas ? Vous pensez que j’exagère ?</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-blue">Le bilan humain</h2>
+                        <p>Voici un petit bilan récapitulatif des violences policières en France.</p>
+                        <ul>
+                            <li>Fin septembre, Eden, 14 ans, est touché en plein visage par une grenade lacrymogène tirée à bout portant. Sa mâchoire fracturée, dents du haut cassées et dents du bas arrachées (8).</li>
+                            <li>5 octobre, à Lens (France), un lycéen de 15 ans, a la main arrachée par l'explosion d'une grenade de désencerclement (8).</li>
+                        </ul>
+                        <p>Le 17 octobre, s’inscrit comme étant le jour le plus sanglant de cette vague de manifestations.</p>
+                        <ul>
+                            <li>À Saint-Étienne (France), un homme a la main arrachée par l'explosion d'une grenade (9).</li>
+                            <li>Ahmed Benmezroua, un photographe d'une vingtaine d'années, se retrouve grièvement blessé à la jambe (9).</li>
+                            <li>Un lycéen de 17 ans est blessé à l'œil, par une grenade lacrymogène (9).</li>
+                            <li>À Clermont-Ferrand (France), un manifestant est touché au visage par un tir de LBD (9).</li>
+                            <li>À Paris, Christophe, décède d'un arrêt cardiorespiratoire boulevard Magenta lors de la manifestation (10).</li>
+                            <li>La nuit du 18 au 19 octobre, à Paris, un homme d'une quarantaine d'années décède rue Saint-Denis, suite à un mouvement de foule lors d'une dispersion policière (10).</li>
+                            <li>La nuit du 20 au 21 octobre, Wendy Olibrice, 23 ans est percutée mortellement par un véhicule de gendarmerie (11).</li>
+                        </ul>
+                        <p>Toujours en octobre,</p>
+                        <ul>
+                            <li>À Paris, Pranny Ouch, 25 ans, étudiante en art-thérapie, mutilée à la jambe, sera handicapée à vie (12).</li>
+                            <li>À Marseille, Oliv, touchée par une grenade, reçoit un éclat métallique dans la jambe, une blessure de 6 cm lui laissera des séquelles à vie (13).</li>
+                            <li>À Tours (France), Maël, un étudiant de 16 ans, est touché à la tête par un tir de LBD. Il a perdu l'usage de son œil droit (8).</li>
+                            <li>La même histoire pour un étudiant de 16 ans à Argenteuil. Il perdra lui aussi l'usage de son œil (8).</li>
+                            <li>À Mulhouse (France) Maïssa, une étudiante en langues étrangères, perd un œil lors d'une intervention policière (9).</li>
+                            <li>31 octobre, Rémi Aubert, 39 ans est plaqué au sol par un groupe de CRS, il est frappé au visage à coups de matraque et de pied. Il se retrouve édenté et a le nez cassé (12).</li>
+                        </ul>
+                        <p>Au total, 215 élèves blessés depuis le début de la mobilisation (12). 31 personnes gravement blessées, dont 16 mutilées (victimes d'une blessure ayant entraîné la perte ou l'altération irréversible d'un membre).</p>
+                        <p>La Ligue des droits de l’Homme parle d’une « dérive globale par rapport à l’État de droit » lors des interventions des forces de l’ordre (8).</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-blue">Pourquoi ?</h2>
+                        <p>Mais pourquoi un tel bilan ? Comment a t’on pus en arriver la ?</p>
+
+                        <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">La nasse</h3>
+                        <p>Une nasse est une technique policière de maintien de l'ordre, qui consiste à entourer et bloquer un groupe de personnes dans un périmètre délimité lors d'une manifestation ou d'un rassemblement afin d’empêcher les manifestants de se déplacer ou de se disperser (15). L’objectif de cette technique est de prévenir et/ou faire cesser tout type d’actes de violence, et de faciliter des contrôles d'identité et des interpellations.</p>
+                        <p>Cette méthode est fortement critiquée car elle peut enfermer des manifestants pacifiques, des mineurs ou de simples passants, portant atteinte à la liberté de circuler et au droit de manifester. De plus, les mouvements de foule sont souvent dangereux dans les nasses. Il est fréquent que des personnes finissent piétinées sous les autres manifestants.</p>
+                        <p>Les policiers ne savent pas identifier précisément les individus, et en viennent souvent à violenter et gazer des innocents.</p>
+                        <p>Les forces de l’ordre ont souvent recours à des gaz lacrymogènes au sein des nasses afin de calmer les mouvements de foule, et intercepter les casseurs plus facilement. Mais ces gaz peuvent être toxiques, voire mortels pour des personnes ayant été bloquées par la nasse. Ces personnes sont alors dans l’incapacité de fuir, et d’accéder aux secouristes aux alentours.</p>
+                        <p>Heureusement pour la Belgique, en mars 2025, le tribunal de première instance de Bruxelles a jugé l'usage de la nasse illégal (16).</p>
+                        <p>Mais en France, l’encerclement des manifestants par la police reste une pratique très courante lors des manifestations. Le ministère de l'Intérieur français les autorise, à condition que : la police aménage une « sortie pour les manifestants », quand l'ordre public le permet (17).</p>
+                        <p>Mais cette condition est très rarement respectée. Lors des manifestations, le mouvement, le stress et l’agitation poussent les forces de l’ordre à agir vite. Et dans la majorité des cas, ils ne prennent pas le temps de mettre en place quelconque dispositif de « sortie pour les manifestants ».</p>
+
+                        <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Les gaz lacrymogènes, les lanceurs de balles de défense (LBD) et les grenades de désencerclement et/ou assourdissantes.</h3>
+                        <p>Bien que classées comme étant des armes à « létalité réduite » ou « intermédiaires », les forces de l’ordre en disposent en grande quantité. Ces dispositifs peuvent entraîner des lésions et blessures graves, des séquelles durables, des risques sanitaires, voire des décès en cas d'usage abusif ou non conforme aux règles (17).</p>
+                        <p>En cas de grands mouvements (comme les mobilisations en France ces derniers mois), le gouvernement a recours à des unités non spécialisées, n’utilisant donc que très rarement ces armes. Certains utilisent donc ces dispositifs sur le terrain pour la première fois, ce qui peut évidemment favoriser les erreurs, et usages non conformes aux règles.</p>
+                        <p>De plus, le temps de formation à l’utilisation de ces dispositifs et à la préparation face aux manifestations en France a énormément baissé. Donc en plus de n’avoir jamais eu d’expérience sur le terrain, les forces de l’ordre n’ont généralement eu que très peu de théorie dessus (18).</p>
+
+                        <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Des dangers sous-estimés</h3>
+                        <p>Depuis les manifestations des 17 et 24 octobre 2026, des milliers de femmes décrivent des cycles menstruels déréglés après avoir respiré du gaz lacrymogène.</p>
+                        <p>Les témoignages de femmes affluent par milliers sur les réseaux sociaux, elles constatent des changements dans leur cycle menstruel et des douleurs inhabituelles suite à une exposition aux gaz lacrymogènes. Plusieurs femmes enceintes déclarent avoir fait une fausse couche après une manifestation.</p>
+                        <p>Ces symptômes sont documentés. Dans une étude menée sur plus de 1 300 personnes aux États-Unis d'Amérique en 2023 :</p>
+                        <ul>
+                            <li>83 % des femmes exposées au gaz lacrymogène ont fait l'expérience d'un symptôme de dérégulation de leur cycle menstruel,</li>
+                            <li>69 % ont ressenti des crampes utérines douloureuses,</li>
+                            <li>55 % ont vécu des saignements avant la date de leurs règles (19).</li>
+                        </ul>
+                        <p>À défaut d'un nombre d'études suffisantes, il n'existe pas de consensus scientifique. Mais devant l'ampleur des alertes, comment expliquer que les gaz lacrymogènes continuent d'être utilisés sans restriction par les forces de l'ordre ?</p>
+
+                        <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Une haine généralisée</h3>
+                        <p>Ces dernières années, s’est installé un climat de violence et de haine de plus en plus visible du côté des forces de l’ordre. Cela peut notamment expliquer leur absence de retenue quand il s’agit d’utiliser des armes, et de procéder à des interventions musclées.</p>
+                        <p>Le plus grand exemple de cette complaisance dans la brutalité, la haine et la violence, est les enregistrements pris par les caméras-piétons de gendarmes lors de la manifestation de Sainte-Soline, le 25 mars 2023. Ces enregistrements contiennent des dizaines d'heures d'images et de discussions entre les gendarmes. On y voit et entend plusieurs gendarmes se réjouir à l'avance et après coup d'avoir pu faire usage de leurs armes (LBD, grenades lacrymogènes et explosives) contre les manifestants :</p>
+                        <ul>
+                            <li>« J'ai attendu 10 ans de gendarmerie pour vivre ça » (dit un gendarme ayant tiré 7 cartouches de LBD et touché plusieurs personnes, dont une en « pleine tête »).</li>
+                            <li>« Pour une fois qu'on peut taper des gens »</li>
+                            <li>« Ceux qui ont jamais tiré de grenade, faites-vous plaisir, c'est le moment ou jamais ».</li>
+                            <li>« On n'a jamais autant tiré de notre life ! », « Ah c'était exceptionnel » (échange entre militaires se réjouissant de l'utilisation massive de munitions).</li>
+                            <li>« Un vrai kiff », « Je suis au Nirvana », « T'en crèves deux-trois, ça calme les autres », « Faut qu'on les tue ».</li>
+                        </ul>
+                        <p>Ces enregistrements ont été révélés grâce aux médias : Mediapart et Libération en novembre 2025 (20).</p>
+                        <p>Une autre vidéo très connue illustre parfaitement ce problème : Les enregistrements caméra-piéton d'un brigadier-chef de la police municipale de Carcassonne. Sa caméra-piéton est restée allumée par erreur pendant plusieurs heures de patrouille. Tout au long de leur ronde en voiture dans le centre-ville de Carcassonne, l'agent principal et son collègue multiplient les insultes et propos racistes, misogynes et homophobes :</p>
+                        <ul>
+                            <li>« Une vieille elle a percuté un bougnoule apparemment... oh génial ! », « Oh c'est peut-être un migrant, petit Kirikou, Kirikou dans la savane il est percuté » (Dans le contexte d'un accident de la circulation).</li>
+                            <li>« Je crois que je commence à devenir raciste », « là tout à l'heure on était sur Carnot : du bicot, du nègre, du nègre, du bicot ».</li>
+                            <li>« les connasses à l'époque dans les grottes, si elles étaient pas avec leur mec, elles se faisaient buter à l'extérieur ».</li>
+                        </ul>
+                        <p>Ces enregistrements ont été pris en 2025, et révélés par le journal Midi Libre en septembre 2026 (22).</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-blue">Les bavures s'accumulent</h2>
+                        <p>Enfin, je souhaite dénoncer les nombreuses dérives violentes, humiliantes et illégales commises par ceux qu’on appelle les « gardiens de la paix », qui ont pu être observées durant ces derniers mois en France.</p>
+                        <p>Des policiers, gendarmes et militaires corrompus, violents et inhumains, il y en a toujours eu. Mon objectif n’est pas d’en faire une généralité, tous ne sont pas coupables, beaucoup en réalité sont victimes d’un système qui les pousse à garder le silence. J’en ai bien conscience. Toutefois, ces derniers mois ont permis de mettre en lumière tous les vices s’étant immiscés depuis des dizaines d’années dans ce système. Et il est d’ordre public de refuser de se murer dans le silence.</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">Légitimes d’agir illégalement ?</h4>
+                        <p>Ces derniers mois ont pu parfaitement illustrer la fâcheuse tendance des forces de l’ordre à décider de quand, comment et où ils peuvent agir de manière illégale.</p>
+                        <p>En France, chaque policier et gendarme se voit attribuer un numéro d'identification individuel composé de 7 chiffres : le RIO (Référentiel des Identités et de l'Organisation).</p>
+                        <p>Durant le service, le port du RIO est obligatoire, de manière visible depuis le 1er janvier 2014. Il peut être porté directement sur leurs uniformes (souvent sur la poitrine) ou sur leurs brassards (pour les agents en civil) (21). L’absence de RIO, ou la dissimulation de celui-ci est donc interdite par la loi. Pourtant, sur internet, énormément de vidéos ont circulé, montrant l’absence de RIO chez les gendarmes et policiers lors des manifestations en France en 2026.</p>
+                        <p>Voici quelques-unes des vidéos :</p>
+                        <ul>
+                            <li>Libération — Police : où sont passés les RIO ? (Vidéo YouTube, 13 octobre 2026)</li>
+                            <li>@impactmediafrance — Intervention policière en France (Vidéo TikTok du 6 novembre 2026 — voir sur le compte de Impact Media France)</li>
+                            <li>Danielle Simonnet (@simonnetdeputee) — Policiers durant les manifestations de 2026 en France (Vidéo TikTok du 3 novembre 2026 — voir sur le compte de la députée)</li>
+                            <li>@shadesfrance — Policiers durant les manifestations de 2026 en France (Vidéo TikTok du 30 septembre 2026 — voir sur le compte de Shades France)</li>
+                            <li>@nana_rdh9 — Policiers durant les manifestations de 2026 au boulevard de l'Hôpital (Vidéo TikTok du 23 octobre 2026 — voir sur le compte de l'utilisatrice)</li>
+                        </ul>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">La dignité humaine, une préoccupation secondaire</h4>
+                        <p>Suite aux manifestations d’octobre 2026 de nombreux manifestants se sont fait arrêter par les forces de l’ordre, et conduits dans des cellules de détention aux conditions inhumaines. De nombreux témoignages recueillis évoquent des cellules « froides et puantes ». L’entassement de personnes dans des boxes de moins de 3 m² sans eau ni toilettes, et l'allongement des gardes à vue jusqu'à 72 heures (23).</p>
+                        <p>Durant une émission du média C Politique, 11 octobre 2026, Maël un élève de terminale raconte son interpellation, le serrage excessif de ses menottes, son transfert dans trois commissariats saturés et sa nuit en cellule avant d'être relâché sans charge (24).</p>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">Protecteurs ou agresseurs ?</h4>
+                        <p>Le média Disclose a recueilli de nombreux témoignages de manifestants accusant des policiers de violences sexuelles (tentatives de viol, agressions sexuelles et fouilles humiliantes) depuis le début du mouvement lycéen. 15 victimes, dont 6 mineurs (25).</p>
+                        <p>La majorité des agressions sexuelles ont eu lieu dans les cellules de détention, les commissariats et gendarmeries.</p>
+                        <ul>
+                            <li>Le 31 octobre à Paris, un jeune est interpellé par la police. Un policier lui saisit les parties génitales et serre avec force ses testicules et son pénis en ajoutant : "T'es ma petite pute", "On va te défoncer", "Tu vas voir, ça va être fun, y a pas de caméra dans la bagnole » (27).</li>
+                            <li>Le 31 octobre à Paris également, un autre jeune subit un interrogatoire entièrement nu au commissariat. Durant cet interrogatoire, un policier, le frappe violemment au foie. Le jeune homme se retrouve le souffle coupé. Le policier rétorque « Respire ou on t'encule » (27).</li>
+                        </ul>
+                        <p>Mais certaines agressions et humiliations ont eu lieu en pleine rue.</p>
+                        <ul>
+                            <li>Le 5 novembre 2026 à Seine-Saint-Denis, un lycéen de 15 ans est interpellé, dénudé (en caleçon), traîné au sol sur la chaussée puis embarqué dans un véhicule de police (26).</li>
+                        </ul>
+
+                        <h4 class="font-title text-lg font-bold text-ink mt-6 mb-2">Durées de détentions illégales</h4>
+                        <p>Dans le droit français (article 62-2 du Code de procédure pénale), une garde à vue ne peut être décidée que s'il existe une ou plusieurs raisons plausibles de soupçonner que la personne a commis ou tenté de commettre un crime ou un délit puni d'emprisonnement.</p>
+                        <p>Or, sur les 6 877 gardes à vue recensées entre fin septembre et début octobre 2026, deux tiers ont été classées sans suite ou levées sans aucune charge. Deux tiers des manifestants arrêtés n’avaient donc aucune raison d’être embarqués et envoyés en cellule de détention (28).</p>
+                        <p>Les avocats du Collectif Action Judiciaire (CAJ) ont rassemblé de nombreux témoignages de manifestants (certains mineurs) ayant été privés de leur liberté au-delà du plafond légal de 48 heures (29).</p>
+                        <p>Le 17 octobre 2026, des parquets ont qualifié des groupes de manifestants de : « participation à un groupement en vue de commettre des violences en bande organisée » ou d'« association de malfaiteurs ». Ceci est une dérogation permettant de prolonger la garde à vue jusqu'à 72 heures et de retarder l'intervention des avocats. Cette procédure a donc été notamment utilisée afin d’allonger de façon « légale » les délais maximums de garde à vue (30).</p>
+                        <p>En raison de la saturation des commissariats français, de nombreux manifestants interpellés sont restés menottés dans des cars de police ou transférés de commissariat en commissariat pendant 4 à 7 heures avant que leur garde à vue ne soit officiellement notifiée. Retardant donc de 4 à 7 heures l'examen médical et l'accès à un avocat (26).</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-blue">Et la justice dans tout ça ?</h2>
+                        <p>Face à tout cela, vous vous dites probablement que la justice va faire son travail, et punir les pseudos « gardiens de la paix » ayant multiplié les bavures ?</p>
+                        <p>Eh bien j’ai le regret de vous annoncer que la justice française n’en fera rien.</p>
+                        <ul>
+                            <li>Lors de grands mouvements sociaux (notamment les 500 enquêtes ouvertes durant le mouvement des Gilets jaunes), plus de 80 % des procédures ont été classées sans suite par les parquets (31).</li>
+                            <li>Sur l'ensemble des signalements pour violences volontaires par personne dépositaire de l'autorité publique en manifestation entre 2019 et 2024, moins de 2 % ont abouti à une condamnation (32).</li>
+                            <li>Début novembre 2026, plus de 140 enquêtes judiciaires étaient déjà ouvertes pour les faits survenus depuis fin septembre. Aucun agent n'a encore été jugé à ce stade, et aucune suspension administrative n'a été annoncée pour les tirs de grenades ayant entraîné des amputations (33).</li>
+                        </ul>
+                        <p>La raison principale de cette absence de justice ? « Auteur non identifié ». Dans la grande majorité des cas classés sans suite, les parquets invoquent l'impossibilité d'identifier l'auteur précis du délit (absence de port du numéro RIO pourtant obligatoire, cagoules,… ) (34).</p>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-blue">Un cycle sans fin ?</h2>
+                        <p>Vous l’aurez compris, les générations actuelles et passées des forces de l’ordre françaises transportent avec elles un bagage de haine, violence et d’injustice. Mais on pourrait croire que les générations qui prendront la relève agiront et penseront différemment ? hé bien malheureusement, ce bagage à l’air d'être transmis de générations en générations.</p>
+                        <p>Le 22 novembre 2026, le journal le parisien (35) publie une enquête sur des conversations entre des futurs officiers de police (actuellement en formation). Des étudiants ont échangé et diffusé des caricatures, photos, images et messages racistes sur les conversations whatsapp et instagram de la promotion. Parmis ces échanges, il y retrouve :</p>
+                        <ul>
+                            <li>Un PDF du livre “Mein Kampf” de Adolf Hitler</li>
+                            <li>Des caricatures et dessins islamophobes</li>
+                            <li>Des insultes (harcèlement) envers un futur officié d’origine maghrébine (notemment un photo montage le représentant, on on y voit un enfant nu avec “un gros sexe”)</li>
+                            <li>Des photos xénophobes et antisémites</li>
+                            <li>une photo d’un mannequin vétu d’une tenue d’officier allemand, faisant le salut nazi.</li>
+                        </ul>
+
+                        <h2 class="font-title text-2xl sm:text-3xl font-bold text-ink mt-10 mb-4 pb-2 border-b-2 border-da-blue">Le monopole de la violence légitime</h2>
+                        <p>Pour conclure cet article, je souhaite déconstruire la tendance récurrente de citer la célèbre théorie du sociologue Max Weber « le monopole de la violence légitime détenu par les forces de l’ordre » dans le cadre de bavures et violences policières (36).</p>
+                        <p>Les politiciens, forces de l’ordre, et leurs défenseurs adorent citer ce concept afin de légitimer et justifier les violences et bavures policières. Mais sachez que ceux qui citent cette théorie, dans le but précis de légitimer et minimiser les bavures et actes de violence policière, ne savent probablement même pas qui était Max Weber, et quel était l’objet de ses études.</p>
+                        <p>« Le monopole de la violence légitime détenu par les forces de l’ordre » est certes un des sujets d’étude de Weber, mais celui-ci n’a jamais justifié ou souhaité justifier la violence des forces de l’ordre via cette théorie. Cette étude est une analyse du fonctionnement contemporain de la société, elle est purement factuelle. Et en aucun cas son travail n’a tenté de légitimer cette violence, elle ne fait que décrire un phénomène déjà existant (37).</p>
+
+                        <!-- Sources repliables -->
+                        <details class="mt-8 bg-cream rounded-2xl p-5 border border-ink/10">
+                            <summary class="font-bold cursor-pointer text-ink flex items-center gap-2">
+                                <i data-lucide="book-marked" class="w-4 h-4"></i>
+                                Voir les 37 sources numérotées
+                            </summary>
+                            <ol class="list-decimal pl-5 mt-4 space-y-1.5 text-xs text-ink/80 break-words">
+                                <li>France TV - ICI Provence-Alpes-Côte d'Azur. (2026, 14 octobre). Battle d'aura : cette nouvelle tendance plébiscitée dans les manifs [Vidéo]. YouTube. https://www.youtube.com/shorts/fd0UqLF63wk</li>
+                                <li>Quotidien. (2026, 10 novembre). Etienne Jarrier, chef de l’Orchestre du Nouveau Monde, est dans Quotidien [Vidéo]. YouTube. https://www.youtube.com/watch?v=Q6HD3Ld7tgA</li>
+                                <li>ACAB. (2026, 11 novembre). Dans Wikipédia. http://fr.wikipedia.org/w/index.php?title=ACAB&amp;oldid=241246660</li>
+                                <li>Ouest-France. (2026, 12 novembre). Le matériel des « street medics » saisi à la manifestation du 5 novembre : des élus d’Angers interpellent le préfet. https://www.ouest-france.fr/sante/le-materiel-des-street-medics-saisi-a-la-manifestation-du-5-novembre-des-elus-dangers-interpellent-le-prefet-f861e708-deac-11f1-a62b-776e3051b0df</li>
+                                <li>La Dépêche. (2026, 22 novembre). Polémiques autour de CNews : le travail de terrain à l’épreuve de la ligne éditoriale. https://www.ladepeche.fr/2026/11/22/polemiques-autour-de-cnews-le-travail-de-terrain-a-lepreuve-de-la-ligne-editoriale-13664490.php</li>
+                                <li>Le Figaro Santé. (2026, 21 novembre). L’exposition des femmes aux gaz lacrymogènes engendre-t-elle des troubles gynécologiques graves, comme l’affirme LFI ? https://sante.lefigaro.fr/social/sante-publique/l-exposition-des-femmes-aux-gaz-lacrymogenes-engendre-t-elle-des-troubles-gynecologiques-graves-comme-l-affirme-lfi-20261121</li>
+                                <li>Le Parisien. (2026, 21 novembre). « Un sentiment de censure » : sur les réseaux sociaux, la colère des influenceurs « invisibilisés » pendant les manifestations. https://www.leparisien.fr/high-tech/un-sentiment-de-censure-sur-les-reseaux-sociaux-la-colere-des-influenceurs-invisibilises-pendant-les-manifestations-21-11-2026-ED5DVSOHOFDZLGU3AXCOGP2Z6E.php</li>
+                                <li>Noovo Info. (2026, 6 octobre). Plusieurs mineurs grièvement blessés dans les manifestations en France. https://www.noovo.info/nouvelles/international/article/plusieurs-mineurs-grievement-blesses-dans-les-manifestations-en-france/</li>
+                                <li>C Politique - France Télévisions. (2026, 15 novembre). Main arrachée, œil perdu... : les mutilés du 17 octobre témoignent [Vidéo]. YouTube. https://youtu.be/eHStoQ_CLuE</li>
+                                <li>Contre Attaque. (2026, 23 octobre). 17 Octobre : deux morts et une omerta d’État. https://contre-attaque.net/2026/10/23/17-octobre-deux-morts-et-une-omerta-detat/</li>
+                                <li>Manifestations du 17 octobre 2026 en France. (2026, 21 novembre). Dans Wikipédia. http://fr.wikipedia.org/w/index.php?title=Manifestations_du_17_octobre_2026_en_France&amp;oldid=241549281</li>
+                                <li>Actu Orange. (2026, 21 novembre). « Comment on se reconstruit ? » : dans les plaies des manifestants gravement blessés. https://actu.orange.fr/france/quot-comment-on-se-reconstruit-quot-dans-les-plaies-des-manifestants-gravement-blesses-CNT000002tW3pq.html</li>
+                                <li>TV5MONDE. (2026, novembre). « Comment on se reconstruit ? » : dans les plaies des manifestants gravement blessés. https://information.tv5monde.com/international/comment-se-reconstruit-dans-les-plaies-des-manifestants-gravement-blesses-2846594</li>
+                                <li>HugoDécrypte - Actus du jour. (2026, 20 octobre). La France s'embrase, mais l’Europe aussi [Vidéo]. YouTube. https://youtu.be/blAjaD7lKFs</li>
+                                <li>Nasse (maintien de l'ordre). (2026, 27 octobre). Dans Wikipédia. http://fr.wikipedia.org/w/index.php?title=Nasse_(maintien_de_l%27ordre)&amp;oldid=240758390</li>
+                                <li>RTBF Actu. (2026, 17 juin). La Ligue des Droits humains en justice contre les nasses policières lors des manifestations. https://www.rtbf.be/article/la-ligue-des-droits-humains-en-justice-contre-les-nasses-policieres-lors-des-manifestations-11742189</li>
+                                <li>Amnesty International. (2026, 8 octobre). Maintien de l’ordre : ces armes dangereuses utilisées dans les manifestations [Article mis à jour ; publication initiale le 28 février 2023]. https://www.amnesty.fr/actualites/maintien-de-l-ordre-ces-armes-dangereuses-utilisees-en-manifestation/</li>
+                                <li>BFMTV. (2026, 24 octobre). « Ils ne sont pas formés à ça » : la mobilisation de policiers non spécialisés pour les manifestations du 24 octobre suscite des craintes. https://www.bfmtv.com/police-justice/ils-ne-sont-pas-formes-a-ca-la-mobilisation-de-policiers-non-specialises-pour-les-manifestations-du-24-octobre-suscite-des-craintes_AN-202610240043.html</li>
+                                <li>Autain, C. (2026, 3 novembre). Question écrite n° 19499 : Effets des gaz lacrymogènes sur les femmes. Assemblée nationale. https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE19499</li>
+                                <li>Mediapart. (2025, 9 novembre). La manifestation de Sainte-Soline vue par les gendarmes (vidéo complète) [Vidéo]. YouTube. https://youtu.be/TT8j4a10aKE</li>
+                                <li>Référentiel des identités et de l'organisation. (2026, 16 novembre). Dans Wikipédia. http://fr.wikipedia.org/w/index.php?title=R%C3%A9f%C3%A9rentiel_des_identit%C3%A9s_et_de_l%27organisation&amp;oldid=241420070</li>
+                                <li>Midi Libre. (2026, 8 septembre). La police municipale en roue libre à Carcassonne [Vidéo]. YouTube. https://youtu.be/8cYuPjgR9SQ</li>
+                                <li>Coulomme, J.-F. (2026, 18 novembre). Ma question à Gérald Darmanin sur les gardes à vue du 17 octobre [Vidéo]. YouTube. https://youtu.be/jWA6CNR9MH4</li>
+                                <li>C Politique - France Télévisions. (2026, 12 octobre). Témoignage d'un élève en garde à vue et dénonciation de Parcoursup - C Politique du 11 octobre 2026 [Vidéo]. YouTube. https://youtu.be/UtT7HITEp4s</li>
+                                <li>Disclose. (2026, octobre–novembre). Dossier Droits humains – #MeTooPolice. https://disclose.ngo/fr/news/tag/droits-humains</li>
+                                <li>Le Café Pédagogique. (2026, 20 novembre). Témoignage sur la mobilisation en Seine-Saint-Denis : « Enseigner dans le 93, c’est voir des choses que beaucoup ne voient pas ». https://www.cafepedagogique.net/2026/11/20/temoignage-sur-la-mobilisation-en-seine-saint-denis-enseigner-dans-le-93-cest-voir-des-choses-que-beaucoup-ne-voient-pas/</li>
+                                <li>TV5MONDE. (2026, 21 novembre). Manifestation du 31 octobre : enquête ouverte contre des policiers pour violences et agression sexuelle. https://information.tv5monde.com/france/manifestation-du-31-octobre-enquete-ouverte-contre-des-policiers-pour-violences-et-agression-sexuelle-2846610</li>
+                                <li>Barbarit, S. (2026, 12 octobre). Mobilisations lycéennes : le recours aux gardes à vue est-il justifié ? Public Sénat. https://www.publicsenat.fr/actualites/politique/mobilisations-lyceennes-le-recours-aux-gardes-a-vue-est-il-justifie</li>
+                                <li>MC Informactions. (2026, 12 novembre). Crise lycéenne en France : des avocats dénoncent des gardes à vue abusives. https://mcinformactions.net/spip.php?article233787&amp;lang=fr</li>
+                                <li>Coulomme, J.-F. (2026, 18 novembre). Ma question à Gérald Darmanin sur les gardes à vue du 17 octobre [Vidéo]. YouTube. http://www.youtube.com/watch?v=jWA6CNR9MH4</li>
+                                <li>Pascariello, P., &amp; Polloni, C. (s. d.). Gilets jaunes : le bilan de l'impunité policière. Mediapart. https://www.mediapart.fr/</li>
+                                <li>StreetPress. (s. d.). Enquête : Violences policières, le bilan chiffré des condamnations. https://www.streetpress.com/</li>
+                                <li>Agence France-Presse. (2026, 21 novembre). « Comment on se reconstruit ? » : dans les plaies des manifestants gravement blessés. TV5MONDE. https://information.tv5monde.com/science/comment-se-reconstruit-dans-les-plaies-des-manifestants-gravement-blesses-2846594</li>
+                                <li>Défenseur des droits. (2017). Le maintien de l'ordre au regard des règles de déontologie. République française. https://www.defenseurdesdroits.fr/ Défenseur des droits. (2020). Décision-cadre n° 2020-131 relative au port du RIO et à la traçabilité de l'usage des armes intermédiaires. République française. https://www.defenseurdesdroits.fr/</li>
+                                <li>à 12h00, P. F. L. L. 22 novembre 2026. (2026, novembre 22). Salut nazi, racisme, harcèlement, photo d’enfant nu… Quand la promotion de futurs officiers de police dérape. leparisien.fr. https://www.leparisien.fr/paris-75/salut-nazi-racisme-harcelement-photo-denfant-nu-quand-la-promotion-de-futurs-officiers-de-police-derape-22-11-2026-U7YWU2TBEJGIDNIDNGAZBXJDWU.php</li>
+                                <li>BFMTV. (2026, 12 octobre). Colère lycéenne : Éric Zemmour estime « qu'il n'y a pas de violences policières, c'est un oxymore » [Vidéo]. YouTube. https://youtu.be/EmUIx_zmkUo</li>
+                                <li>Monopole de la violence légitime. (2026, 6 juin). Dans Wikipédia. http://fr.wikipedia.org/w/index.php?title=Monopole_de_la_violence_l%C3%A9gitime&amp;oldid=236825445</li>
+                            </ol>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Détail 5 : Production engagée (Slam) -->
+                <div id="detail-slam" class="project-detail hidden bg-white rounded-3xl p-6 sm:p-10 shadow-sm border-t-8 border-da-yellow">
+                    <span class="inline-block px-3 py-1 rounded-full bg-da-yellow/35 text-ink text-xs font-bold mb-3">Projet personnel • Scan-R 2026</span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink mb-4">Production engagée — Slam</h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-ink/85 max-w-3xl mb-8">
+                        Projet personnel d’écriture et de présentation d’un discours/slam. Écriture et présentation durant la journée du laboratoire social et médiatique édition 2026 : “Bouches Émissaires - Jeunesses Éveillées”, organisé par l’asbl Scan-R. Cet évènement avait pour objectif de laisser la parole à la jeunesse, réinventer le monde actuel, et s’exprimer quant à nos idées, espoirs et indignations.
+                    </p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- Emplacement Instagram -->
+                        <div class="lg:col-span-5">
+                           <div id="slot-slam-1" class="aspect-square w-full rounded-2xl border border-da-yellow bg-cream overflow-hidden p-2"><img src="images/slam.jpg" alt="Post Instagram — Slam" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                        </div>
+
+                        <!-- Texte du Slam -->
+                        <div class="lg:col-span-7 bg-gradient-to-br from-cream via-white to-da-yellow/15 rounded-3xl p-6 sm:p-8 border border-da-yellow/40 shadow-sm">
+                            <div class="space-y-4 text-sm sm:text-base leading-relaxed italic text-ink/90 whitespace-pre-line">J’ai un rêve
+Le rêve d’un monde dénué de haine
+Un monde où l’empathie passe avant les profits
+Un monde où la paix passe avant les guerres
+Un monde où l’équité fait plus sens que l’égalité
+En résumé, je rêve d’un monde
+où la Terre serait ronde.
+
+On entend souvent la phrase :
+“le savoir c’est le pouvoir”
+Mais qu’est-ce que le savoir ?
+Comment peut-il amener au pouvoir ?
+
+Comment s’y retrouver quand la limite entre l’information et la désinformation se fait de plus en plus fine ?
+Quand ceux qui doivent nous protéger deviennent nos bourreaux
+Quand ceux qui doivent nous guider
+se perdent eux-mêmes dans leurs idéaux
+Quand ceux qui doivent nous informer sont animés par la haine
+Et quand nos droits
+nous filent entre les doigts.
+
+Vous qui avez notre avenir
+entre les mains,
+semblez pourtant nier notre existence
+Vous et votre contribution qui se résume à s’exprimer,
+sans jamais nous écouter
+Vous qui nous demandez d’accepter travail-boulot-dodo, pendant que vous bénéficiez d’assez de privilèges pour vous en extraire.
+
+Comment sommes-nous censés avancer dans un monde où le hasard définit nos droits
+Comment s’épanouir dans un monde où vos erreurs définissent notre avenir
+Comment avancer dans un monde qui résonne aussi dystopique que les films de notre enfance
+
+Alors je vous pose la question.
+
+Jeunesse perdue ?
+Ou simplement une jeunesse que vous avez déçue ?</div>
+                            <p class="mt-6 text-right font-title font-bold text-lg text-ink">— Louise Franck</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Détail 6 : Campagne promotionnelle -->
+                <div id="detail-campagne" class="project-detail hidden bg-white rounded-3xl p-6 sm:p-10 shadow-sm border-t-8 border-da-pink">
+                    <span class="inline-block px-3 py-1 rounded-full bg-da-pink/35 text-ink text-xs font-bold mb-3">Travail scolaire • Campagne complète</span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink mb-4">Campagne promotionnelle — La boîte aux histoires</h2>
+                    <p class="text-sm sm:text-base leading-relaxed text-ink/85 max-w-3xl mb-8">
+                        Charte visuelle et campagne promotionnelle (post Instagram et affiche évènementielle) pour une bibliothèque : “La boîte aux histoires”, organisant un évènement littéraire “Une soirée avec Camille Durand”. Travail scolaire, avec consignes pour informations à mettre sur l’affiche et le post Instagram. Bibliothèque et évènement fictif.
+                    </p>
+
+                    <h3 class="font-title text-2xl font-bold text-ink mb-4">Affiches (Format A4)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10 max-w-3xl">
+                       <div id="slot-campagne-a4-1" class="aspect-[210/297] w-full rounded-2xl border border-da-pink bg-cream overflow-hidden p-2"><img src="images/campagne-a4-1.jpg" alt="Affiche A4 n°1" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                        <div id="slot-campagne-a4-2" class="aspect-[210/297] w-full rounded-2xl border border-da-pink bg-cream overflow-hidden p-2"><img src="images/campagne-a4-2.jpg" alt="Affiche A4 n°2" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                    </div>
+
+                    <h3 class="font-title text-2xl font-bold text-ink mb-4">Posts Instagram (Format carré)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div id="slot-campagne-ig-1" class="aspect-square w-full rounded-2xl border border-da-blue bg-cream overflow-hidden p-2"><img src="images/campagne-ig-1.jpg" alt="Post Instagram n°1" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                        <div id="slot-campagne-ig-2" class="aspect-square w-full rounded-2xl border border-da-blue bg-cream overflow-hidden p-2"><img src="images/campagne-ig-2.jpg" alt="Post Instagram n°2" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                        <div id="slot-campagne-ig-3" class="aspect-square w-full rounded-2xl border border-da-blue bg-cream overflow-hidden p-2"><img src="images/campagne-ig-3.jpg" alt="Post Instagram n°3" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                        <div id="slot-campagne-ig-4" class="aspect-square w-full rounded-2xl border border-da-blue bg-cream overflow-hidden p-2"><img src="images/campagne-ig-4.jpg" alt="Post Instagram n°4" class="w-full h-full object-contain rounded-xl bg-white"></div>
+                    </div>
+                </div>
+
+                <!-- Détail 7 : Critique littéraire -->
+                <div id="detail-critique" class="project-detail hidden bg-white rounded-3xl p-6 sm:p-12 shadow-sm border-t-8 border-da-green">
+                    <span class="inline-block px-3 py-1 rounded-full bg-da-green/45 text-ink text-xs font-bold mb-4">Projet scolaire • Critique littéraire</span>
+                    <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink mb-2">Gloire et abondance : “cette vie qui m'était due”</h2>
+                    <p class="text-sm sm:text-base italic text-ink/75 mb-8">
+                        Maud VENTURA, <em>Célèbre</em>, Éditions de l’Iconoclaste, coll. « Fiction », 2024, 336 p., 22 €.
+                    </p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- Couverture du livre (JPG) -->
+                        <div class="lg:col-span-4 max-w-xs mx-auto lg:mx-0 w-full">
+                            <div id="slot-critique-1" class="aspect-[2/3] w-full rounded-2xl border border-da-green bg-cream overflow-hidden p-2">
+                                <img src="images/critique-couverture.jpg" alt="Couverture du livre Célèbre de Maud Ventura" class="w-full h-full object-contain rounded-xl bg-white">
+                            </div>
+                        </div>
+
+                        <!-- Texte de la critique -->
+                        <div class="lg:col-span-8 article-prose text-sm sm:text-base text-ink/90">
+                            <p>« Entitled », un mot anglais dont la traduction est : « Ce qui me revient légitimement ». Ce mot représente parfaitement le destin glorieux de Cléo Louvent, une chanteuse franco-américaine certaine de sa destinée depuis son plus jeune âge.</p>
+                            <p>On a tous un jour rêvé de devenir célèbre. Mais pour Cléo, ce n’est pas un simple rêve, mais une certitude.</p>
+                            <p>C'est dans le livre <em>Célèbre</em> de Maud Ventura (autrice du livre “Mon mari”, ayant remporté le Prix Dagger en 2024) que nous découvrons l'histoire de Cléo Louvent, une vie faite de suites luxueuses, de soirées mondaines, mais aussi d'orgueil, de narcissisme et de regrets.</p>
+
+                            <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Le parfait profil psychologique pour la célébrité</h3>
+                            <p>Cléo Louvent, l’héroïne de ce roman, naît en France et est élevée par ses deux parents. Elle a tout pour être heureuse. Pourtant, depuis son plus jeune âge, elle méprise son entourage et reproche à ses parents de mener une vie aussi banale qu'insipide.</p>
+                            <p>Après ses études, Cléo emménage aux États-Unis. Mais rien ne se passe comme prévu. Pendant cinq ans, elle tente d’écrire des chansons et de composer des mélodies avec sa guitare, mais rien de transcendant n’en sort. Jusqu’au jour où tout bascule : Son père, renversé par une voiture, est mort sur le coup. La mort de son père agit comme un électrochoc. Cléo se met alors à écrire et à composer à plein temps, jusqu'à produire les trois titres qui lui feront gravir les premières marches de la célébrité. Elle perce d’abord sur les réseaux sociaux, puis ses vidéos devenues virales attirent l’œil d’un prestigieux label de musique américain. À partir de là, tout s’enchaîne très vite. Elle sort son premier album, enchaîne les tapis rouges, les récompenses et les partenariats commerciaux, jusqu'à entreprendre une tournée mondiale. Elle a réussi.</p>
+
+                            <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Il faut souffrir pour être célèbre !</h3>
+                            <p>Le récit prend alors une toute autre dimension : la célébrité est aussi agréable que destructrice. Au fil des années, Cléo prend conscience des sacrifices qu’engendre la célébrité : ses libertés lui sont peu à peu retirées, et devient l’esclave de cette célébrité qu'elle a tant désirée. L’ironie de la situation est frappante : Cléo devient victime de son propre succès.</p>
+                            <p>On dit souvent qu’il faut être fou pour vouloir être célèbre, mais dans le cas de Cléo, c’est un peu plus compliqué que ça. Maud Ventura a créé un personnage qui allie ego surdimensionné et profonde insatisfaction personnelle. Cléo connaît ses capacités et ses atouts. Elle pense être meilleure et plus talentueuse que son entourage, mais aussi que toutes les stars et chanteurs célèbres. Pourtant, rien chez elle ne la satisfait : sa voix n’est jamais assez maîtrisée, ses chansons ne sont jamais assez travaillées et ses interactions ne sont jamais assez parfaites.</p>
+                            <p>Maud Ventura prend un malin plaisir à rendre son héroïne détestable : elle enchaîne les actes immoraux, elle est cruelle et harcèle ses employés. Jusqu’au jour où elle commet l'irréparable : le meurtre. Au départ, elle pense que l’univers lui donne une seconde chance : personne ne la soupçonne de quoi que ce soit, elle continue sa vie comme si de rien n’était. Jusqu’au jour où une actrice lui parle d’une île déserte, connue des grandes célébrités, qui y passent quelques semaines pour se couper entièrement du monde. Cléo décide donc de se rendre sur cette île afin de se ressourcer et d’écrire un nouvel album. Sans le savoir, elle se précipite vers sa dernière demeure.</p>
+
+                            <h3 class="font-title text-xl sm:text-2xl font-bold text-ink mt-8 mb-3">Au-delà des apparences</h3>
+                            <p>Ce livre traite avec subtilité les privilèges et les revers de la célébrité. Maud Ventura nous plonge dans les pensées les plus intimes et sombres de Cléo.</p>
+                            <p>Contrairement à la majorité des récits, le personnage principal de <em>Célèbre</em> n’est pas une bonne personne. Cléo relève davantage de l'antagonisme que de l'héroïne traditionnelle. Elle est odieuse, méchante, impitoyable et cruelle et ne prend même pas la peine de s’en cacher. Maud Ventura décrit Cléo comme une garce égoïste et sans cœur, mais amène également une dimension de peine intérieure, de solitude, d’insatisfaction constante et de regrets. Cela ne rend pas ses actes plus acceptables pour autant, mais permet de comprendre que sa cruauté ne témoigne pas uniquement d’une méchanceté gratuite, mais également d’un profond mal-être et d’une grande insécurité. C'est justement cette dualité qui fait de Cléo un personnage profond et particulièrement bien écrit.</p>
+                            <p>Le style littéraire de Maud Ventura est un atout majeur de ce livre. Elle n'a pas peur de pousser son personnage principal jusqu'à la caricature, la rendant presque burlesque. Le livre allie des sujets assez lourds à un cynisme bien rodé, ce qui apporte une touche humoristique bienvenue. L'accès aux pensées de Cléo nous offre un prisme original et intéressant, notamment grâce au décalage entre la gravité de certaines situations et la manière dont Cléo les perçoit avec une désinvolture déconcertante.</p>
+                            <p>Ce livre traite de sujets assez sombres (automutilation, meurtre, harcèlement...), c’est pourquoi il ne conviendrait pas à un public trop jeune. Mais les thématiques abordées, les différentes péripéties et l’ambiance générale conviennent parfaitement aux adolescents et jeunes adultes. En tant que jeunes, nous voyons en permanence des célébrités à la télévision et sur les réseaux sociaux. Ce récit permet donc un point de vue diamétralement différent de ce qu’on voit tous les jours sur Internet. Cela permet de remettre en perspective notre connaissance de nos idoles et de se rendre compte que « ce qu’on ne sait pas d’eux, c’est uniquement ce qu’ils désirent nous montrer ». Si nous avions accès à leurs pensées les plus profondes, peut-être que notre avis les concernant ne serait pas le même.</p>
+
+                            <blockquote class="my-6 p-5 rounded-2xl bg-da-green/20 border-l-4 border-da-green">
+                                <p class="text-sm sm:text-base font-bold text-ink mb-0">En une phrase : Un roman captivant et original, qui nous pousse à regarder au-delà de l'image que l'on nous vend.</p>
+                            </blockquote>
+
+                            <p class="mt-6 text-right font-title font-bold text-lg text-ink">— Louise Franck</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ONGLET 3 : À PROPOS ==================== -->
+        <section id="tab-apropos" class="tab-panel hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="font-title text-3xl sm:text-4xl font-bold text-ink">À propos</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Carte 1 : Engagement écologique -->
+                <article class="bg-white rounded-3xl p-7 shadow-sm border-t-8 border-da-green flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-da-green/40 flex items-center justify-center mb-5 text-ink">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-title text-2xl font-bold text-ink mb-4">Mon engagement écologique</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed text-ink/85">
+                        <p>Je suis particulièrement sensible aux questions environnementales, à la protection de la nature et à la préservation des écosystèmes.</p>
+                        <p>Je considère que les enjeux écologiques doivent occuper une place importante dans notre société, mais également dans le monde professionnel et dans les pratiques des entreprises.</p>
+                    </div>
+                </article>
+
+                <!-- Carte 2 : Vision de l'IA -->
+                <article class="bg-white rounded-3xl p-7 shadow-sm border-t-8 border-da-blue flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-da-blue/50 flex items-center justify-center mb-5 text-ink">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-title text-2xl font-bold text-ink mb-4">Ma vision de l'intelligence artificielle</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed text-ink/85">
+                        <p>Je considère l'intelligence artificielle comme un outil extrêmement intéressant et utile, qui peut faciliter certaines tâches, améliorer la productivité et faire gagner du temps.</p>
+                        <p>Cependant, je pense que son utilisation doit rester réfléchie et modérée. L'IA doit être un outil au service de l'humain, et non un substitut systématique à son travail.</p>
+                    </div>
+                </article>
+
+                <!-- Carte 3 : Place de l'humain -->
+                <article class="bg-white rounded-3xl p-7 shadow-sm border-t-8 border-da-pink flex flex-col">
+                    <div class="w-12 h-12 rounded-2xl bg-da-pink/35 flex items-center justify-center mb-5 text-ink">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-title text-2xl font-bold text-ink mb-4">La place de l'humain dans le monde professionnel</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed text-ink/85">
+                        <p>Je suis consciente que l'intelligence artificielle représente un gain de temps et d'argent pour les entreprises. Cependant, je ne pense pas qu'elle puisse remplacer la valeur du travail humain, l'investissement personnel, la motivation, la créativité et l'expérience.</p>
+                        <p>Une intelligence artificielle peut reproduire un discours, imiter des convictions ou générer des créations, mais elle ne ressent pas réellement les valeurs qu'elle exprime.</p>
+                        <p>Pour moi, le travail humain possède une dimension personnelle, émotionnelle, intellectuelle et sociale qu'une intelligence artificielle ne peut pas véritablement éprouver.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="mt-auto bg-white border-t border-ink/10 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-ink/70">
+            <p class="font-title font-bold text-base text-ink">Louise Franck</p>
+            <p>Theux, Liège, Belgique • <a href="mailto:louise.franck@student.hepl.be" class="underline hover:text-ink">louise.franck@student.hepl.be</a> • @_louise_franck_</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialisation des icônes Lucide
+        function refreshIcons() {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2600);
+        }
+
+        // Navigation par onglets
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+            const activePanel = document.getElementById('tab-' + tabName);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-da-yellow', 'bg-da-blue', 'bg-da-green', 'text-ink', 'shadow-sm');
+                btn.classList.add('text-ink/80');
+            });
+
+            const activeBtn = document.getElementById('nav-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-ink/80');
+                activeBtn.classList.add('text-ink', 'shadow-sm');
+                if (tabName === 'accueil') activeBtn.classList.add('bg-da-yellow');
+                else if (tabName === 'productions') activeBtn.classList.add('bg-da-blue');
+                else if (tabName === 'apropos') activeBtn.classList.add('bg-da-green');
+            }
+
+            if (tabName === 'productions') {
+                closeProject();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Ouverture / fermeture d'un projet
+        function openProject(projectId) {
+            const header = document.getElementById('productions-header');
+            const grid = document.getElementById('projects-grid');
+            const detailView = document.getElementById('project-detail-view');
+
+            if (header) header.classList.add('hidden');
+            if (grid) grid.classList.add('hidden');
+            if (detailView) detailView.classList.remove('hidden');
+
+            document.querySelectorAll('.project-detail').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('detail-' + projectId);
+            if (target) target.classList.remove('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshIcons();
+        }
+
+        function closeProject() {
+            const header = document.getElementById('productions-header');
+            const grid = document.getElementById('projects-grid');
+            const detailView = document.getElementById('project-detail-view');
+
+            if (header) header.classList.remove('hidden');
+            if (grid) grid.classList.remove('hidden');
+            if (detailView) detailView.classList.add('hidden');
+            document.querySelectorAll('.project-detail').forEach(el => el.classList.add('hidden'));
+        }
+
+        // Initialisation au chargement (affichage statique uniquement)
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
